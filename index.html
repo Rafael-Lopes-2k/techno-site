@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Techno: o DJ do seu servidor no Discord</title>
+  <meta name="description" content="Bot de música para Discord que roda no seu PC. Grátis, código aberto, com comando de voz, crossfade e vários bots ao mesmo tempo.">
+  <meta property="og:title" content="Techno: o DJ do seu servidor no Discord">
+  <meta property="og:description" content="Bot de música grátis e de código aberto que roda no seu PC.">
+  <meta property="og:image" content="assets/icon.png">
+  <meta name="theme-color" content="#0B0D16">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+  <canvas id="waves" aria-hidden="true"></canvas>
+
+  <header class="nav" id="top">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top"><img class="beat-logo" src="assets/icon.png" alt="" width="36" height="36"><span>Techno</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#acao" data-i18n="nav.acao">Em ação</a>
+        <a href="#comandos" data-i18n="nav.cmds">Comandos</a>
+        <a href="#comecar" data-i18n="nav.start">Começar</a>
+        <a href="#faq" data-i18n="nav.faq">Dúvidas</a>
+        <a class="only-mobile" href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="nav-cta">
+        <div class="lang-sel" id="langSel">
+          <button class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" data-i18n-title="lang.label" data-i18n-aria="lang.label" title="Idioma">
+            <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+            <span id="langCode">PT</span><svg class="lang-caret" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="lang-menu" id="langMenu" role="listbox" hidden></ul>
+        </div>
+        <a class="btn btn-ghost btn-sm gh" href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="notes" id="notes" aria-hidden="true"></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="pill-tag"><span class="dot"></span> <span data-i18n="hero.pill">Grátis · Código aberto · Roda no seu PC</span></span>
+          <h1 data-i18n="hero.h1">O DJ do seu<br>servidor.<br><span class="grad">Solta o som.</span></h1>
+          <p class="lead" data-i18n="hero.lead">Bot de música para o Discord. Sem mensalidade, sem premium, sem fila de bot lotado.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 5.5 10 4.5v7H3v-6Zm0 13 7 1v-7H3v6Zm8 1.2 10 1.3v-8.5H11v7.2Zm0-15.4v7.2h10V3l-10 1.3Z"/></svg>
+              <span data-i18n="hero.download">Baixar para Windows</span>
+            </a>
+            <button class="btn btn-play js-sound" aria-pressed="false">
+              <span class="play-ico"><svg class="i-play" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></span>
+              <span class="sound-label">Soltar o som</span>
+            </button>
+          </div>
+          <p class="hint" data-i18n="hero.hint">🎧 Aperte o play: a página inteira dança na batida.</p>
+        </div>
+
+        <div class="orb-wrap">
+          <canvas id="orb" aria-hidden="true"></canvas>
+          <button class="orb-logo js-sound" aria-label="Tocar a batida" aria-pressed="false"><img src="assets/icon.png" alt="Techno"></button>
+          <div class="orb-chip c1">⏭️ /skip</div>
+          <div class="orb-chip c2">🔁 /loop</div>
+          <div class="orb-chip c3">🎚️ crossfade</div>
+          <div class="orb-chip c4" data-i18n="orb.voice">🎙️ “DJ, toca…”</div>
+        </div>
+      </div>
+      <canvas id="strip" class="strip" aria-hidden="true"></canvas>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <section class="marquee" aria-label="Plataformas">
+      <div class="marquee-track">
+        <div class="marquee-row">
+          <span class="mq"><i class="pf pf-yt"></i>YouTube</span><span class="mq-sep">✦</span>
+          <span class="mq"><i class="pf pf-sp"></i>Spotify</span><span class="mq-sep">✦</span>
+          <span class="mq"><i class="pf pf-am"></i>Apple Music</span><span class="mq-sep">✦</span>
+          <span class="mq"><i class="pf pf-sc"></i>SoundCloud</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.links">🔗 Links</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.playlists">📃 Playlists</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.search">🔎 Busca por nome</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.live">📡 Ao vivo</span><span class="mq-sep">✦</span>
+        </div>
+      </div>
+      <div class="marquee-track big" aria-hidden="true">
+        <div class="marquee-row rev">
+          <span>PLAY</span><span>SKIP</span><span>LOOP</span><span>SHUFFLE</span><span>CROSSFADE</span><span>AUTOPLAY</span><span>VOLUME</span><span>QUEUE</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EM AÇÃO (demos) ================= -->
+    <section class="section acao" id="acao">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="acao.kicker">Em ação</span>
+          <h2 data-i18n="acao.h2">Não leia. <span class="grad">Clique.</span></h2>
+        </div>
+
+        <!-- ============ 01 · LAUNCHER ============ -->
+        <div class="chapter ch-launcher">
+          <div class="ch-head reveal">
+            <span class="ch-num">01</span>
+            <div>
+              <h3 class="ch-title" data-i18n="ch1.title">Um painel de controle <span class="grad">de verdade.</span></h3>
+              <p class="ch-sub" data-i18n="ch1.sub">Nada de linha de comando. O Launcher liga os bots, testa tudo e mostra o que está acontecendo. Clique no menu.</p>
+            </div>
+          </div>
+
+          <div class="glow-frame lw-frame reveal" id="lwFrame">
+            <div class="lw" id="lw">
+              <aside class="lw-side">
+                <div class="lw-brand"><img src="assets/icon.png" alt=""><div><b>Techno</b><small>Launcher</small></div></div>
+                <nav class="lw-nav" id="lwNav">
+                  <button data-page="home" class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span data-i18n="lw.nav.home">Início</span></button>
+                  <button data-page="bots"><svg viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/></svg><span data-i18n="lw.nav.bots">Bots</span></button>
+                  <button data-page="conn"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-i18n="lw.nav.conn">Conexões</span></button>
+                  <button data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span data-i18n="lw.nav.settings">Configuração</span></button>
+                  <button data-page="roles"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="lw.nav.roles">Cargos</span></button>
+                  <button data-page="downloads"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="lw.nav.downloads">Downloads</span></button>
+                  <button data-page="logs"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M10 12h6M10 16h6"/></svg><span data-i18n="lw.nav.logs">Logs</span></button>
+                </nav>
+                <div class="lw-foot"><span>v1.0.0</span><span class="lw-bulb">💡</span></div>
+              </aside>
+
+              <div class="lw-main">
+                <div class="lw-waves" aria-hidden="true"></div>
+                <div class="lw-winbtns"><span>—</span><span>✕</span></div>
+                <div class="lw-toast" id="lwToast">✅ Bot online</div>
+
+                <!-- Início -->
+                <section class="lw-page on" data-page="home">
+                  <p class="lw-welcome" data-i18n="lw.welcome">Bem-vindo ao</p>
+                  <h4 class="lw-hero-title">Techno</h4>
+                  <p class="lw-muted" data-i18n="lw.home_sub">Gerencie seus bots de música do Discord de forma simples e rápida.</p>
+                  <div class="lw-start-row">
+                    <button class="lw-start" id="lwStart"><span class="lw-play">▶</span><span id="lwStartTxt">Iniciar</span></button>
+                    <span class="lw-status" id="lwStatus"><i></i><span>Pronto para iniciar</span></span>
+                  </div>
+                  <div class="lw-cards">
+                    <div class="lw-card">
+                      <div class="lw-card-h"><span data-i18n="lw.bots_title">Bots configurados</span> <small id="lwBotCount">3 bots cadastrados</small></div>
+                      <div class="lw-botlist" id="lwHomeBots"></div>
+</div>
+                    <div class="lw-col">
+                      <div class="lw-card">
+                        <div class="lw-card-h" data-i18n="lw.server">Servidor</div>
+                        <div class="lw-server"><span class="lw-srv-ico">🎮</span><div><b data-i18n="lw.server_name">Servidor da Galera</b><small data-i18n="lw.server_ok">Servidor Discord conectado</small></div></div>
+                      </div>
+                      <div class="lw-card">
+                        <div class="lw-card-h" data-i18n="lw.plats">Plataformas de música</div>
+                        <div class="lw-plats" id="lwPlats">
+                          <span style="--pc:#FF3B3B" title="YouTube">▶<i></i></span>
+                          <span style="--pc:#1ED760" title="Spotify">≋<i></i></span>
+                          <span style="--pc:#FA4E6E" title="Apple Music">♪<i></i></span>
+                          <span style="--pc:#FF7A1A" title="SoundCloud">☁<i></i></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- Bots -->
+                <section class="lw-page" data-page="bots">
+                  <h4 class="lw-title" data-i18n="lw.nav.bots">Bots</h4>
+                  <p class="lw-muted" data-i18n="lw.bots_sub">O Bot 1 é o principal. Bots extras tocam em outros canais ao mesmo tempo.</p>
+                  <div class="lw-field-l" data-i18n="lw.server_id">ID do servidor</div>
+                  <div class="lw-field"><span class="lw-fbtn">📋</span>1180 4421 9963 0127 554</div>
+                  <div class="lw-field-l" data-i18n="lw.tokens">Tokens dos bots</div>
+                  <div class="lw-tokens" id="lwTokens"></div>
+                  <button class="lw-btn" id="lwAddBot" data-i18n="lw.add">＋ Adicionar Bot</button>
+                </section>
+
+                <!-- Conexões -->
+                <section class="lw-page" data-page="conn">
+                  <h4 class="lw-title" data-i18n="lw.nav.conn">Conexões</h4>
+                  <p class="lw-muted" data-i18n="lw.conn_sub">Veja se cada bot está no servidor, em qual canal e quanta internet ele usa.</p>
+                  <div class="lw-table">
+                    <div class="lw-tr lw-th"><span data-i18n="lw.th_bot">BOT</span><span data-i18n="lw.th_ch">CANAL</span><span data-i18n="lw.th_net">INTERNET</span><span data-i18n="lw.th_status">STATUS</span></div>
+                    <div id="lwConnRows"></div>
+</div>
+                  <div class="lw-total"><span data-i18n="lw.total">Total transferido desde que iniciou:</span> <b id="lwTotal">148 MB</b></div>
+                </section>
+
+                <!-- Configuração -->
+                <section class="lw-page" data-page="settings">
+                  <h4 class="lw-title" data-i18n="lw.nav.settings">Configuração</h4>
+                  <p class="lw-muted" data-i18n="lw.settings_sub">As alterações são salvas automaticamente.</p>
+                  <div class="lw-card lw-set"><span data-i18n="lw.lang">🌐 Idioma</span><span class="lw-select" id="lwLangSel">Português ⌄</span></div>
+                  <div class="lw-card lw-set"><span><span data-i18n="lw.pc">💠 Verificar meu PC</span><small data-i18n="lw.pc_sub">Mede o PC e recomenda a configuração ideal</small></span><button class="lw-btn sm" data-goto="perf" data-i18n="lw.check">〰 Verificar</button></div>
+                  <div class="lw-card lw-group">
+                    <div class="lw-group-h" data-i18n="lw.startup_h">INICIALIZAÇÃO</div>
+                    <div class="lw-set"><span><span data-i18n="lw.startup">Inicializar com o Windows</span><small data-i18n="lw.startup_sub">Liga o Techno com o Windows quando o Discord estiver aberto.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
+                    <div class="lw-set"><span><span data-i18n="lw.resume">Continuar de onde parou</span><small data-i18n="lw.resume_sub">Retoma automaticamente a música e a fila da última sessão.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
+                  </div>
+                  <div class="lw-card lw-group">
+                    <div class="lw-group-h" data-i18n="lw.features_h">RECURSOS</div>
+                    <div class="lw-set"><span><span data-i18n="lw.voice">🎙️ Comando de voz</span><small data-i18n="lw.voice_sub">Fale com o bot no canal de voz.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
+                    <div class="lw-set"><span><span data-i18n="lw.botvoice">🗣️ Voz do bot</span><small data-i18n="lw.botvoice_sub">O bot responde falando.</small></span><button class="lw-switch" aria-label="alternar"></button></div>
+                    <div class="lw-set"><span><span data-i18n="lw.gif">🎞️ GIF da música</span><small data-i18n="lw.gif_sub">Um GIF que combina com a música no card.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
+                  </div>
+                </section>
+
+                <!-- Desempenho (Verificar PC) -->
+                <section class="lw-page" data-page="perf">
+                  <h4 class="lw-title" data-i18n="lw.perf_title">O que o seu PC aguenta?</h4>
+                  <p class="lw-muted" data-i18n="lw.perf_sub">Medimos o PC para recomendar a configuração que toca sem travar.</p>
+                  <div class="lw-perf">
+                    <div class="lw-gauge"><svg viewBox="0 0 120 70"><path d="M10 62a50 50 0 0 1 100 0" class="g-bg"/><path d="M10 62a50 50 0 0 1 100 0" class="g-fg" id="lwGauge"/></svg><b id="lwGaugeTxt">…</b></div>
+                    <div class="lw-meters">
+                      <div class="lw-meter"><span data-i18n="lw.cpu">Processador</span><div class="lw-bar"><i data-v="82"></i></div><small data-i18n="lw.cpu_d">8 núcleos · uso agora 6%</small></div>
+                      <div class="lw-meter"><span data-i18n="lw.ram">Memória RAM</span><div class="lw-bar"><i data-v="74"></i></div><small data-i18n="lw.ram_d">16 GB no total · 9 GB livres</small></div>
+                      <div class="lw-meter"><span data-i18n="lw.net">Internet</span><div class="lw-bar"><i data-v="90"></i></div><small data-i18n="lw.net_d">O YouTube respondeu em 38 ms</small></div>
+                    </div>
+                  </div>
+                  <div class="lw-verdict" id="lwVerdict" data-i18n="lw.measuring">Medindo o processador, a memória e a internet…</div>
+                </section>
+
+                <!-- Cargos -->
+                <section class="lw-page" data-page="roles">
+                  <h4 class="lw-title" data-i18n="lw.nav.roles">Cargos</h4>
+                  <p class="lw-muted" data-i18n="lw.roles_sub">Escolha o que cada cargo pode fazer com o bot. As mudanças valem na hora.</p>
+                  <div class="lw-roles">
+                    <ul class="lw-rolelist" id="lwRoleList">
+                      <li data-role="todos" data-i18n="role.todos">👥 Todos</li>
+                      <li data-role="admin" data-i18n="role.admin">👑 Administrador</li>
+                      <li data-role="mod" class="on" data-i18n="role.mod">🛡️ Moderador</li>
+                      <li data-role="membro" data-i18n="role.membro">🎵 Membro</li>
+                      <li data-role="block" class="lw-block" data-i18n="role.block">🚫 Bloqueados</li>
+                    </ul>
+                    <div class="lw-perms" id="lwPerms"></div>
+                  </div>
+                  <div class="lw-preview" id="lwPreview">Prévia no Discord: <b>🛡️ Ana</b> pulou para a próxima música</div>
+                </section>
+
+                <!-- Downloads -->
+                <section class="lw-page" data-page="downloads">
+                  <h4 class="lw-title" data-i18n="lw.nav.downloads">Downloads</h4>
+                  <p class="lw-muted" data-i18n="lw.dl_sub">Recursos de voz rodam no seu PC: baixe uma vez e pronto.</p>
+                  <div class="lw-dl"><div><b data-i18n="dl.voice">🎙️ Comando de voz</b><small>Vosk + Whisper · 650 MB</small></div><div class="lw-bar big"><i id="lwDl1"></i></div><small class="lw-dl-s" id="lwDl1s">12,4 MB/s · faltam 40 s</small></div>
+                  <div class="lw-dl"><div><b data-i18n="dl.botvoice">🗣️ Voz do bot</b><small>Piper · 63 MB</small></div><div class="lw-bar big"><i style="width:100%"></i></div><small class="lw-dl-s ok" data-i18n="dl.ready">✓ Pronto</small></div>
+                  <div class="lw-dl"><div><b data-i18n="dl.names">🧠 Entender melhor nomes</b><small>large-v3-turbo · 1,6 GB</small></div><div class="lw-bar big"><i style="width:0"></i></div><button class="lw-btn sm" data-i18n="dl.get">Baixar</button></div>
+                </section>
+
+                <!-- Logs -->
+                <section class="lw-page" data-page="logs">
+                  <h4 class="lw-title" data-i18n="lw.nav.logs">Logs</h4>
+                  <div class="lw-logfilters"><span class="on" data-i18n="log.all">Tudo</span><span data-i18n="log.warn">Avisos</span><span data-i18n="log.err">Erros</span></div>
+                  <div class="lw-log" id="lwLog"></div>
+                </section>
+              </div>
+            </div>
+          </div>
+          <p class="ch-hint reveal" data-i18n="ch1.hint">👆 Clique em <b>Iniciar</b> e passeie pelo menu. Ele também fica na bandeja do Windows, perto do relógio.</p>
+        </div>
+
+        <!-- ============ 02 · TOCANDO AGORA ============ -->
+        <div class="chapter ch-np">
+          <div class="ch-split">
+            <div class="ch-copy reveal">
+              <span class="ch-num">02</span>
+              <h3 class="ch-title" data-i18n="ch2.title">Tudo o que importa, <span class="grad">num card só.</span></h3>
+              <p class="ch-sub" data-i18n="ch2.sub">A mensagem “Tocando agora” é um controle remoto completo. Todos os botões do card funcionam.</p>
+              <div class="role-switch" id="roleSwitch">
+                <span data-i18n="ch2.as">Clicando como:</span>
+                <button data-as="admin" class="on" data-i18n="ch2.admin">👑 Admin</button>
+                <button data-as="membro" data-i18n="ch2.member">🎵 Membro</button>
+              </div>
+              <ul class="callouts" id="callouts">
+                <li data-hl="gif" data-i18n="ch2.c1"><b>🎞️ GIF que combina</b> com a música, buscado na hora</li>
+                <li data-hl="who" data-i18n="ch2.c2"><b>🏷️ Quem pediu</b>, com o emoji do cargo</li>
+                <li data-hl="grid" data-i18n="ch2.c3"><b>📊 O estado do player</b> num relance</li>
+                <li data-hl="btns" data-i18n="ch2.c4"><b>🗳️ Votação:</b> como Membro, clique em ⏭️</li>
+              </ul>
+            </div>
+
+            <div class="glow-frame np-frame reveal">
+              <div class="dc">
+                <div class="dc-msg">
+                  <img class="dc-av" src="assets/icon.png" alt="">
+                  <div class="dc-body">
+                    <div class="dc-head"><b>Techno</b><span class="bot-tag">APP</span><span class="dc-time" data-i18n="np.time">hoje às 21:42</span></div>
+                    <div class="np2" id="np2">
+                      <div class="np2-main">
+                        <div class="np2-author" id="npHeader">🎧 T O C A N D O   A G O R A</div>
+                        <a class="np2-title" id="npTitle">Noite de Neon</a>
+                        <div class="np2-who" data-zone="who">🎙️ <span id="npArtist">Synth Wave Club</span> • 👤 <b data-i18n="np.by">Pedido por:</b> <span class="mention" id="npWho">🛡️ @Ana</span></div>
+                        <div class="np2-div"></div>
+                        <div class="np2-grid" data-zone="grid">
+                          <div><b data-i18n="np.dur">⏱️ Duração</b><span id="npDur">3:48</span></div>
+                          <div><b data-i18n="np.queue">📄 Na fila</b><span id="npQ">12 músicas</span></div>
+                          <div><b data-i18n="np.vol">🔊 Volume</b><span id="npVol">80%</span></div>
+                          <div><b data-i18n="np.loop">🔁 Repetição</b><span id="npLoop">Desligada</span></div>
+                          <div><b data-i18n="np.xfade">⏳ Crossfade</b><span>5s</span></div>
+                          <div><b data-i18n="np.auto">♾️ Autoplay</b><span id="npAuto">Desligado</span></div>
+                        </div>
+                        <div class="np2-div"></div>
+                        <div class="np2-prog"><span id="npBar">▰▰▰▰▱▱▱▱▱▱▱▱</span><code id="npTime">1:24 / 3:48</code></div>
+                      </div>
+                      <div class="np2-thumb" id="npThumb"><img src="assets/icon.png" alt=""></div>
+                      <div class="np2-gif" data-zone="gif"><canvas id="npGif"></canvas><span class="gif-tag">GIF</span></div>
+                      <div class="np2-foot" data-i18n="np.foot">⚙️ Techno Player • Sistema de Áudio Independente</div>
+                    </div>
+                    <div class="np2-btns" data-zone="btns">
+                      <div><button data-a="prev">⏮️</button><button data-a="pause">⏯️</button><button data-a="stop">⏹️</button><button data-a="next">⏭️</button><button data-a="loop">🔁</button></div>
+                      <div><button data-a="voldown">🔉</button><button data-a="volup">🔊</button><button data-a="shuffle">🔀</button><button data-a="auto">♾️</button><button data-a="queue">📄</button></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="dc-msg dc-reply" id="npReply" hidden>
+                  <img class="dc-av" src="assets/icon.png" alt="">
+                  <div class="dc-body"><div class="dc-head"><b>Techno</b><span class="bot-tag">APP</span><span class="dc-eph" data-i18n="np.eph">Só você pode ver esta mensagem</span></div><div class="dc-txt" id="npReplyTxt"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ 03 · COMANDO DE VOZ ============ -->
+        <div class="chapter ch-voice">
+          <div class="ch-split rev">
+            <div class="ch-copy reveal">
+              <span class="ch-num">03</span>
+              <h3 class="ch-title" data-i18n="ch3.title">Fala que <span class="grad">ele obedece.</span></h3>
+              <p class="ch-sub" data-i18n="ch3.sub">Diga “DJ” e o comando, no meio do jogo. O bot entende, faz e responde falando, com a música abaixando enquanto ele fala.</p>
+              <div class="phrases" id="phrases"></div>
+              <p class="ch-lock" data-i18n="ch3.lock">🔒 Tudo roda no seu PC. Nada é gravado nem enviado. Entende português, inglês e espanhol.</p>
+            </div>
+
+            <div class="glow-frame vc-frame reveal">
+              <div class="vs">
+                <div class="vs-channel">
+                  <div class="vs-ch-h">🔊 <span data-i18n="ch.games">Jogatina</span></div>
+                  <div class="vs-user" data-u="bot"><img src="assets/icon.png" alt=""><b>Techno</b><span class="bot-tag">APP</span></div>
+                  <div class="vs-user" data-u="you"><span class="vs-av" style="--a:#7C6CFF" data-i18n="vs.youInitial">V</span><b data-i18n="vs.you">Você</b></div>
+                  <div class="vs-user"><span class="vs-av" style="--a:#EC5CC8">A</span><b>Ana</b></div>
+                  <div class="vs-user"><span class="vs-av" style="--a:#3DDC97">L</span><b>Leo</b></div>
+                </div>
+                <div class="vs-stage">
+                  <div class="vs-say" id="vsSay"><span class="vs-q" data-i18n="vs.pick">Escolha uma frase ao lado</span></div>
+                  <ol class="vs-pipe" id="vsPipe">
+                    <li><i>👂</i><b data-i18n="vs.listen">Ouvindo</b><small data-i18n="vs.listen_s">Vosk, leve</small></li>
+                    <li><i>✍️</i><b data-i18n="vs.understand">Entendendo</b><small>Whisper</small></li>
+                    <li><i>⚡</i><b data-i18n="vs.doing">Fazendo</b><small data-i18n="vs.doing_s">no Discord</small></li>
+                    <li><i>🗣️</i><b data-i18n="vs.reply">Respondendo</b><small data-i18n="vs.reply_s">Voz do bot</small></li>
+                  </ol>
+                  <div class="vs-result" id="vsResult"></div>
+                  <div class="vs-mixer">
+                    <div class="vs-mx"><span data-i18n="vs.music">🎵 Música</span><canvas id="mxMusic"></canvas></div>
+                    <div class="vs-mx"><span data-i18n="vs.botvoice">🤖 Voz do bot</span><canvas id="mxBot"></canvas></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ DETALHES ============ -->
+        <div class="details-head reveal">
+          <h3 class="ch-title sm" data-i18n="det.title">E os detalhes que <span class="grad">fazem diferença.</span></h3>
+        </div>
+        <div class="bento">
+          <!-- crossfade -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">🎚️</span><h3 data-i18n="det.xfade">Crossfade</h3><span class="tag" id="xfVal">5s</span></div>
+            <canvas id="xfade" class="xfade" aria-hidden="true"></canvas>
+            <input type="range" id="xfRange" min="0" max="12" value="5" aria-label="Segundos de crossfade">
+            <div class="xf-legend"><span><i class="lg a"></i><span data-i18n="det.cur">Música atual</span></span><span><i class="lg b"></i><span data-i18n="det.next">Próxima</span></span></div>
+          </article>
+
+          <!-- continua de onde parou -->
+          <article class="tile t-resume reveal" id="resumeTile">
+            <div class="tile-head"><span class="ico">⏯️</span><h3 data-i18n="det.resume">Continua de onde parou</h3></div>
+            <div class="resume-screen">
+              <div class="rs-on">
+                <div class="rs-song">🎵 Batida do Norte</div>
+                <div class="progress"><div class="progress-fill" id="rFill"></div></div>
+                <div class="np-times"><span id="rTime">2:14</span><span>4:05</span></div>
+              </div>
+              <div class="rs-off" data-i18n="det.pcoff">💤 PC desligado</div>
+              <div class="rs-toast" id="rToast">↺ Voltou em 2:14, com a fila inteira</div>
+            </div>
+            <button class="power" id="powerBtn"><span class="pw-ico">⏻</span><span id="powerTxt">Desligar o PC</span></button>
+          </article>
+
+          <!-- vários bots -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">🤖</span><h3 data-i18n="det.bots">Vários bots, vários canais</h3></div>
+            <ul class="vc-list" id="vcList">
+              <li class="vc"><span class="vc-name">🔊 <span data-i18n="ch.games">Jogatina</span></span><div class="vc-bot"><img src="assets/icon.png" alt=""><span>Noite de Neon</span><span class="mini-eq on"><i></i><i></i><i></i><i></i></span></div></li>
+              <li class="vc"><span class="vc-name">🔊 <span data-i18n="ch.study">Estudos</span></span><div class="vc-bot"><img src="assets/icon.png" alt="" style="filter:hue-rotate(110deg)"><span>Luz da Cidade</span><span class="mini-eq on"><i></i><i></i><i></i><i></i></span></div></li>
+            </ul>
+            <button class="add-bot" id="addBot" data-i18n="det.addbot">＋ Adicionar bot</button>
+          </article>
+
+          <!-- compartilhar -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">🤝</span><h3 data-i18n="det.share">Passa para um amigo</h3></div>
+            <p class="tile-txt" data-i18n="det.share_txt">Um código com o servidor e os bots. O amigo cola no Launcher dele e pronto.</p>
+            <div class="share-code" id="shareCode">TECHNO-CONFIG-…</div>
+            <button class="power" id="shareBtn" data-i18n="det.copy">📋 Copiar configuração</button>
+          </article>
+
+          <!-- se cuida sozinho -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">🩺</span><h3 data-i18n="det.heal">Se cuida sozinho</h3></div>
+            <ul class="heal" id="heal">
+              <li data-i18n="det.heal1">⚠️ O YouTube mudou algo</li>
+              <li data-i18n="det.heal2">🔄 Atualizando o yt-dlp</li>
+              <li data-i18n="det.heal3">♻️ Reiniciando sem ninguém tocando</li>
+              <li data-i18n="det.heal4">✅ Tocando de novo</li>
+            </ul>
+          </article>
+
+          <!-- idiomas -->
+          <article class="tile t-lang reveal">
+            <div class="tile-head"><span class="ico">🌎</span><h3 data-i18n="det.langs">4 idiomas</h3></div>
+            <div class="lang-word" id="langWord">Tocando agora</div>
+            <div class="lang-pills" id="langPills"><span class="on">PT</span><span>EN</span><span>ES</span><span>中文</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMANDOS ================= -->
+    <section class="section" id="comandos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="cmd.kicker">Comandos</span>
+          <h2 data-i18n="cmd.h2">Digite <span class="grad">/</span> e pronto</h2>
+        </div>
+        <div class="cmd-demo reveal">
+          <div class="cmd-chat">
+            <div class="cmd-reply" id="cmdReply">
+              <img src="assets/icon.png" alt="">
+              <div><span class="msg-name">Techno</span><span class="bot-tag">APP</span><div class="cmd-reply-txt" id="cmdReplyTxt">🎶 Tocando agora: <b>Noite de Neon</b></div></div>
+            </div>
+            <div class="cmd-input"><span class="plus">＋</span><span id="cmdTyped"></span><span class="caret"></span></div>
+          </div>
+          <div class="cmd-chips" id="cmdChips"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMEÇAR ================= -->
+    <section class="section" id="comecar">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="start.kicker">Começar</span>
+          <h2 data-i18n="start.h2">No ar em <span class="grad">3 passos</span></h2>
+        </div>
+        <ol class="steps reveal" id="steps">
+          <li class="step"><span class="num">⬇️</span><h3 data-i18n="start.s1">Baixe</h3><p data-i18n="start.s1p">Instalador para Windows, sem pedir administrador.</p></li>
+          <li class="step"><span class="num">🤖</span><h3 data-i18n="start.s2">Crie o bot</h3><p data-i18n="start.s2p">O Launcher ensina cada clique, com ilustrações.</p></li>
+          <li class="step"><span class="num">▶️</span><h3 data-i18n="start.s3">Iniciar</h3><p data-i18n="start.s3p">Cole o token, aperte Iniciar e use <code>/play</code>.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq">
+      <div class="wrap faq-wrap">
+        <div class="section-head reveal">
+          <span class="kicker" data-i18n="faq.kicker">Dúvidas</span>
+          <h2 data-i18n="faq.h2">Rapidinho</h2>
+        </div>
+        <div class="faq reveal">
+          <details><summary data-i18n="faq.q1">É grátis mesmo?</summary><p data-i18n="faq.a1">Sim. Código aberto (licença MIT), sem plano pago. Roda no seu PC, então não há servidor para pagar.</p></details>
+          <details><summary data-i18n="faq.q2">Preciso deixar o PC ligado?</summary><p data-i18n="faq.a2">Sim, o bot funciona enquanto o Techno estiver aberto. Dá para ele ligar sozinho com o Windows.</p></details>
+          <details><summary data-i18n="faq.q3">O Windows mostrou um aviso ao instalar</summary><p data-i18n="faq.a3">O instalador não tem assinatura digital paga. Clique em <b>Mais informações → Executar assim mesmo</b>. O código está todo no GitHub.</p></details>
+          <details><summary data-i18n="faq.q4">Funciona no Mac ou no Linux?</summary><p data-i18n="faq.a4">Por enquanto, só no Windows.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CTA FINAL ================= -->
+    <section class="final">
+      <div class="wrap">
+        <div class="final-card reveal">
+          <canvas id="finalEq" class="final-eq" aria-hidden="true"></canvas>
+          <img class="beat-logo big" src="assets/icon.png" alt="" width="120" height="120">
+          <h2 data-i18n="final.h2">Bora colocar música<br>no servidor?</h2>
+          <div class="hero-ctas center">
+            <a class="btn btn-primary" href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot/releases/latest" target="_blank" rel="noopener" data-i18n="hero.download">Baixar para Windows</a>
+            <a class="btn btn-ghost" href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot" target="_blank" rel="noopener" data-i18n="final.code">Ver o código</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="28" height="28"><span>Techno</span></a>
+      <p data-i18n="foot.txt">Código aberto sob a licença MIT. Não é afiliado ao Discord.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot/releases" target="_blank" rel="noopener" data-i18n="foot.releases">Releases</a>
+        <a href="https://github.com/Rafael-Lopes-2k/Techno-Discord-Bot/issues" target="_blank" rel="noopener" data-i18n="foot.issues">Relatar problema</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="i18n.js?v=20"></script>
+  <script src="audio.js?v=20"></script>
+  <script src="script.js?v=20"></script>
+  <script src="demos.js?v=20"></script>
+</body>
+</html>
