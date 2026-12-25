@@ -87,7 +87,7 @@
   const MASK = "••••••••••••••••••••.••••••.•••••••••••";
   function renderBots(fresh) {
     const homeBox = $("#lwHomeBots");
-    homeBox.innerHTML = BOTS.map((b, i) => `<div class="lw-botrow${running ? " on" : ""}">${av(b)}<b>${b.name}</b>${i === 0 ? '<span class="lw-fixo">${T("lw.fixed")}</span>' : ""}<i class="lw-dot"></i></div>`).join("");
+    homeBox.innerHTML = BOTS.map((b, i) => `<div class="lw-botrow${running ? " on" : ""}">${av(b)}<b>${b.name}</b>${i === 0 ? `<span class="lw-fixo">${T("lw.fixed")}</span>` : ""}<i class="lw-dot"></i></div>`).join("");
     $("#lwBotCount").textContent = BOTS.length === 1 ? T("lw.count_one") : T("lw.count_many", { n: BOTS.length });
     $("#lwTokens").innerHTML = BOTS.map((b, i) => `<div class="lw-token${fresh && i === BOTS.length - 1 ? "" : " still"}">${av(b)}<div><b>${b.name}</b><small>${i === 0 ? T("lw.bot_main") : T("lw.bot_n", { n: i + 1 })}</small></div><span class="lw-mask">${MASK}</span><span class="lw-fbtn">👁</span>${i ? '<span class="lw-fbtn">🗑</span>' : ""}</div>`).join("");
     $("#lwConnRows").innerHTML = BOTS.map(b => `<div class="lw-tr"><span>${av(b)}${b.name}</span>${b.ch ? `<span>🔊 ${T(b.ch)}</span><span class="lw-net" data-up="${b.up}" data-down="${b.down}">↑ ${b.up} kb/s · ↓ ${comma((b.down / 1000).toFixed(1))} Mb/s</span>` : '<span class="lw-dim">—</span><span class="lw-dim">—</span>'}<span class="lw-pill ok">${T("lw.online")}</span></div>`).join("");
