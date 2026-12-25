@@ -61,7 +61,7 @@
   $$("[data-goto]").forEach(b => b.addEventListener("click", () => { userTouched = Date.now(); goPage(b.dataset.goto); }));
   lw.addEventListener("pointerdown", () => { userTouched = Date.now(); });
   // passeio automático pelas páginas enquanto ninguém mexe
-  const TOUR = ["home", "conn", "roles", "perf", "downloads", "logs", "settings", "bots"];
+  const TOUR = ["home", "conn", "roles", "playlists", "perf", "downloads", "logs", "settings", "bots"];
   let tourI = 0;
   setInterval(() => {
     if (!seen.has(lwFrame) || document.hidden || Date.now() - userTouched < 15000) return;
@@ -165,12 +165,13 @@
   };
 
   // Cargos: grade de permissões clicável
-  const PERMS = [["perm.sec_music", ["perm.play", "perm.pause", "perm.skip", "perm.back"]], ["perm.sec_queue", ["perm.shuffle", "perm.remove", "perm.clear"]], ["perm.sec_mod", ["perm.ban"]]];
+  const PERMS = [["perm.sec_music", ["perm.play", "perm.pause", "perm.skip", "perm.back", "perm.filter"]], ["perm.sec_queue", ["perm.shuffle", "perm.remove", "perm.clear", "perm.save"]], ["perm.sec_mod", ["perm.ban", "perm.assign"]]];
+  const NO_VOTE = ["perm.save", "perm.assign"]; // como no Techno: decisão de moderador não vai a votação
   const ROLE_DEFAULT = {
-    todos: ["allow", "allow", "vote", "vote", "allow", "deny", "deny", "deny"],
-    admin: ["allow", "allow", "allow", "allow", "allow", "allow", "allow", "allow"],
-    mod: ["allow", "allow", "allow", "allow", "allow", "allow", "allow", "allow"],
-    membro: ["allow", "allow", "vote", "vote", "vote", "deny", "deny", "deny"],
+    todos: ["allow", "allow", "vote", "vote", "deny", "allow", "deny", "deny", "deny", "deny", "deny"],
+    admin: Array(11).fill("allow"),
+    mod: Array(11).fill("allow"),
+    membro: ["allow", "allow", "vote", "vote", "deny", "vote", "deny", "deny", "deny", "deny", "deny"],
   };
   const ROLE_EMOJI = { todos: "👥", admin: "👑", mod: "🛡️", membro: "🎵" };
   let role = "mod";
@@ -186,7 +187,7 @@
       html += `<div class="lw-perm-h">${T(sec)}</div>`;
       for (const it of items) {
         const v = ROLE_DEFAULT[role][k];
-        html += `<div class="lw-perm"><span>${T(it)}</span><div class="lw-seg" data-k="${k}">${["allow", "vote", "deny"].map(o => `<button data-v="${o}" class="${o === v ? "on" : ""}">${T("perm." + o)}</button>`).join("")}</div></div>`;
+        html += `<div class="lw-perm"><span>${T(it)}</span><div class="lw-seg" data-k="${k}">${["allow", "vote", "deny"].filter(o => o !== "vote" || !NO_VOTE.includes(it)).map(o => `<button data-v="${o}" class="${o === v ? "on" : ""}">${T("perm." + o)}</button>`).join("")}</div></div>`;
         k++;
       }
     }
@@ -202,6 +203,13 @@
     role = li.dataset.role; $$("#lwRoleList li").forEach(x => x.classList.toggle("on", x === li)); renderPerms();
   }));
   renderPerms();
+
+  // Playlists: as salvas no servidor
+  const SAVED = [{ n: 24, kind: "lw.pl_queue", who: "Ana" }, { n: 58, kind: "lw.pl_link", who: "Leo" }, { n: 31, kind: "lw.pl_queue", who: "Bia" }];
+  const renderPlaylists = () => {
+    $("#lwPlList").innerHTML = SAVED.map((p, i) => `<div class="lw-pl"><span class="lw-pl-ico">🎶</span><div><b>${T("det.pl_names")[i]}</b><small>${T(p.kind)} · ${T("lw.pl_by", { who: p.who })}</small></div><small>${T("np.songs_many", { n: p.n })}</small><span class="lw-fbtn">🗑</span></div>`).join("");
+  };
+  renderPlaylists();
 
   // Downloads: barra andando
   let dl = 18;
@@ -243,7 +251,7 @@
   const WHO = ["🛡️ @Ana", "👑 @Leo", "🎵 @Bia", "🎵 @Rui"];
   const LOOP_NEXT = { off: "faixa", faixa: "fila", fila: "off" }, LOOP_KEY = { off: "np.loop_off", faixa: "np.loop_track", fila: "np.loop_queue" };
   const spaced = s => s.split(" ").map(w => [...w].join(" ")).join("   ");
-  const N = { i: 0, pos: 84, paused: false, vol: 80, loop: "off", auto: false, q: 12, stopped: false, as: "admin" };
+  const N = { i: 0, pos: 84, paused: false, vol: 80, loop: "off", auto: true, q: 12, stopped: false, as: "admin" };
   const el = id => document.getElementById(id);
   const np2 = el("np2");
   function flash(id) { const s = el(id); s.classList.remove("flash"); void s.offsetWidth; s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 600); }
@@ -301,7 +309,7 @@
     next: () => { N.stopped = false; nextSong(); N.q = Math.max(0, N.q - 1); renderNP(); say(T("np.r_next", { song: SONGS[N.i].t })); },
     loop: () => { N.loop = LOOP_NEXT[N.loop]; renderNP(); flash("npLoop"); say(T("np.r_loop", { mode: T(LOOP_KEY[N.loop]).toLowerCase() })); },
     voldown: () => { N.vol = Math.max(0, N.vol - 10); renderNP(); flash("npVol"); },
-    volup: () => { N.vol = Math.min(150, N.vol + 10); renderNP(); flash("npVol"); },
+    volup: () => { N.vol = Math.min(100, N.vol + 10); renderNP(); flash("npVol"); },
     shuffle: () => say(T("np.r_shuffle")),
     auto: () => { N.auto = !N.auto; renderNP(); flash("npAuto"); say(T(N.auto ? "np.r_auto_on" : "np.r_auto_off")); },
     queue: () => say(`<b>${T("np.r_queue")}</b><br>${SONGS.map((s, k) => `<code>${k + 1}.</code> ${s.t} <code>[${fmt(s.d)}]</code>`).slice(1).join("<br>")}`),
@@ -362,7 +370,7 @@
   // 03 · COMANDO DE VOZ
   // =====================================================================
   // o texto vem do idioma atual; aqui ficam só os detalhes de cada frase
-  const PHRASES = [{}, {}, {}, {}, { list: true }, { pick: 1 }, {}, {}];
+  const PHRASES = [{}, {}, {}, {}, { list: true }, { pick: 1 }, {}, {}, {}];
   const phrase = i => { const [say, act] = T("vs.phrases")[i]; return { ...PHRASES[i], say, act: act.replace("{pick}", T("vs.results")[1]) }; };
   const phrasesBox = $("#phrases"), sayBox = $("#vsSay"), pipe = [...$$("#vsPipe li")], result = $("#vsResult");
   const youU = $('.vs-user[data-u="you"]'), botU = $('.vs-user[data-u="bot"]');
@@ -454,13 +462,53 @@
   }, 1100);
 
   // =====================================================================
+  // DETALHES: letra, filtros, playlists salvas e músicas do PC
+  // =====================================================================
+  let lyPage = 0;
+  function renderLyrics() {
+    const all = T("det.lyrics_pages");
+    $("#lyTxt").innerHTML = all[lyPage]; $("#lyNum").textContent = `${lyPage + 1}/${all.length}`;
+    $("#lyPrev").disabled = lyPage === 0; $("#lyNext").disabled = lyPage === all.length - 1;
+  }
+  $("#lyPrev").addEventListener("click", () => { lyPage--; renderLyrics(); });
+  $("#lyNext").addEventListener("click", () => { lyPage++; renderLyrics(); });
+
+  const flat = i => 55 + 25 * Math.sin(i * 1.3);
+  const FILTER_BARS = { off: flat, "8d": flat, bass: i => 90 - i * 5 + 8 * Math.sin(i * 1.3), treble: i => 15 + i * 5 + 8 * Math.sin(i * 1.3) };
+  let filter = "bass";
+  const fxBars = $("#fxBars");
+  fxBars.innerHTML = "<i></i>".repeat(16);
+  function renderFilter() {
+    [...fxBars.children].forEach((b, i) => { b.style.height = FILTER_BARS[filter](i) + "%"; });
+    fxBars.classList.toggle("spin", filter === "8d");
+    $("#fxTxt").textContent = T(`det.f_${filter}_d`);
+    $$("#fxBtns button").forEach(b => { b.classList.toggle("on", b.dataset.f === filter); b.setAttribute("aria-pressed", b.dataset.f === filter); });
+  }
+  $$("#fxBtns button").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; renderFilter(); }));
+
+  // listas de escolher (playlists salvas e músicas da pasta): clicar mostra a resposta do bot
+  const LOCAL = [["Trilha da Madrugada", "3:12"], ["Ensaio na Garagem", "4:40"], ["Vinil do Vovô", "2:58"]];
+  function picker(list, ok, icon, rows, answer) {
+    let sel = 0;
+    const render = () => {
+      list.innerHTML = rows().map(([name, note], i) => `<button class="${i === sel ? "on" : ""}">${icon} <b>${name}</b><small>${note}</small></button>`).join("");
+      ok.innerHTML = answer(rows()[sel]);
+      [...list.children].forEach((b, i) => b.addEventListener("click", () => { sel = i; render(); }));
+    };
+    return render;
+  }
+  const renderPl = picker($("#plList"), $("#plOk"), "🎶", () => T("det.pl_names").map((n, i) => [n, SAVED[i].n]), ([name, n]) => T("det.pl_ok", { name, n }));
+  const renderLocal = picker($("#localList"), $("#localOk"), "📁", () => LOCAL, ([name]) => T("det.local_ok", { name }));
+  const renderDetails = () => { renderLyrics(); renderFilter(); renderPl(); renderLocal(); };
+
+  // =====================================================================
   // troca de idioma: refaz o que foi escrito pelo JS, sem recarregar (a música segue tocando)
   // =====================================================================
   function relang() {
     $("#lwLangSel").textContent = I.NAMES[I.lang] + " ⌄";
     renderBots(false);
     setStatus(status.className.replace("lw-status", "").trim(), stKey); setBtn(btnKey);
-    renderPerms();
+    renderPerms(); renderPlaylists(); renderDetails();
     logBox.querySelectorAll("div[data-n]").forEach(d => { d.innerHTML = logHTML(+d.dataset.n, d.dataset.time); });
     if (!$("#lwDl1s").classList.contains("ok")) $("#lwDl1s").textContent = T("dl.speed", { s: comma("12.4"), n: 40 });
     $("#lwTotal").textContent = comma(totalMB.toFixed(1)) + " MB";

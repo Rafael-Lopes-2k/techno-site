@@ -350,17 +350,26 @@
     ["/time", "/time 2:30"],
     ["/queue", "/queue"],
     ["/nowplaying", "/nowplaying"],
+    ["/lyrics", "/lyrics"],
     ["/shuffle", "/shuffle"],
     ["/remove", "/remove 3"],
     ["/clear", "/clear"],
+    ["/playlist", "/playlist save festa"],
     ["/volume", "/volume 80"],
     ["/loop", "/loop"],
     ["/autoplay", "/autoplay"],
     ["/crossfade", "/crossfade 5"],
+    ["/filter", "/filter 8D"],
     ["/stop", "/stop"],
     ["/leave", "/leave"],
-    ["/ban", "/ban "],
+    ["/ban", "/ban {who}"],
+    ["/unban", "/unban {who}"],
+    ["/bans", "/bans"],
+    ["/role", "/role"],
+    ["/addrole", "/addrole {who} DJ"],
+    ["/removerole", "/removerole {who} DJ"],
     ["/help", "/help"],
+    ["/voice", "/voice off"],
     ["/voicehelp", "/voicehelp"],
   ];
   const chipsBox = $("#cmdChips"), typed = $("#cmdTyped"), replyTxt = $("#cmdReplyTxt"), replyBox = $("#cmdReply");
@@ -376,7 +385,7 @@
     const my = ++cmdToken;
     cmdI = i;
     chips.forEach((c, k) => c.classList.toggle("on", k === i));
-    const text = CMDS[i][1] + (CMDS[i][0] === "/ban" ? t("cmd.someone") : ""), reply = t("cmd.r")[i];
+    const text = CMDS[i][1].replace("{who}", t("cmd.someone")), reply = t("cmd.r")[i];
     typed.textContent = "";
     for (const ch of text) { if (my !== cmdToken) return; typed.textContent += ch; await wait(calm() ? 0 : 45); }
     await wait(300); if (my !== cmdToken) return;

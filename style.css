@@ -752,6 +752,46 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; bo
 .heal li.on { opacity: 1; border-color: rgba(124, 108, 255, .7); transform: translateX(6px); }
 .heal li.done { opacity: .85; }
 
+/* letra, filtros, playlists salvas e músicas do PC */
+.tile-txt code { color: #CFC8FF; }
+.ly-box { flex: 1; min-height: 142px; padding: 14px 16px; border-radius: 12px; background: rgba(11, 13, 22, .6); border: 1px solid var(--line); font-size: .92rem; line-height: 1.6; }
+.ly-box p { margin-top: 6px; color: #C9CBE0; }
+.ly-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; color: var(--muted); font-size: .85rem; font-weight: 700; }
+.ly-nav button { cursor: pointer; width: 42px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: rgba(21, 24, 33, .8); color: #fff; }
+.ly-nav button:disabled { opacity: .35; cursor: default; }
+.fx-bars { height: 130px; display: flex; align-items: flex-end; gap: 5px; padding: 12px; border-radius: 12px; background: rgba(11, 13, 22, .6); }
+.fx-bars i { flex: 1; border-radius: 3px 3px 0 0; background: linear-gradient(to top, var(--purple), var(--cyan)); transition: height .45s ease; }
+.fx-bars.spin i { animation: fxSpin 2.4s ease-in-out infinite; }
+.fx-bars.spin i:nth-child(-n+8) { animation-delay: -1.2s; }
+@keyframes fxSpin { 0%, 100% { opacity: .2; } 50% { opacity: 1; } }
+.fx-txt { margin: 12px 0; min-height: 2.8em; }
+.fx-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: auto; }
+.fx-btns button, .pick button { cursor: pointer; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: rgba(21, 24, 33, .8); font-weight: 600; font-size: .88rem; transition: border-color .2s; }
+.fx-btns button:hover, .pick button:hover { border-color: rgba(236, 92, 200, .6); }
+.fx-btns button.on { background: linear-gradient(90deg, #6864F5, #F05CB4); border-color: transparent; color: #fff; }
+.pick { display: grid; gap: 8px; }
+.pick button { display: flex; align-items: center; gap: 8px; text-align: left; }
+.pick button small { margin-left: auto; color: var(--muted); }
+.pick button.on { border-color: rgba(124, 108, 255, .8); background: rgba(124, 108, 255, .16); }
+.pick-ok { margin-top: auto; padding-top: 14px; font-size: .88rem; color: var(--muted); }
+.pick-ok b { color: #fff; }
+/* 10 cards em 3 colunas: o último ocupa a linha inteira */
+@media (min-width: 1021px) { .t-lang { grid-column: 1 / -1; } }
+
+/* Launcher: configurações em duas colunas, permissões que rolam e página Playlists */
+.lw-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; }
+.lw-set > .lw-path { font-size: 12px; white-space: nowrap; color: #BEBCDF; background: #14152C; border: 1px solid #2A2C58; border-radius: 9px; padding: 8px 12px; }
+.lw-perms { gap: 1px; max-height: 430px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3A3880 transparent; }
+.lw-perms .lw-perm { padding: 1px 0; }
+.lw-perms .lw-seg button { padding: 1px 10px; }
+.lw-perms .lw-perm-h { margin-top: 3px; }
+.lw-pl { display: flex; align-items: center; gap: 14px; margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: rgba(20, 21, 44, .85); border: 1px solid #262852; }
+.lw-pl > div { flex: 1; }
+.lw-pl b, .lw-pl small { display: block; }
+.lw-pl small { color: #8E8BB8; font-size: 12px; }
+.lw-pl-ico { font-size: 20px; }
+.lw-pl-note { margin-top: 16px; }
+
 @keyframes spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 1020px) {

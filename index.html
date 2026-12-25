@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
   <canvas id="waves" aria-hidden="true"></canvas>
@@ -91,11 +91,14 @@
           <span class="mq" data-i18n="mq.playlists">📃 Playlists</span><span class="mq-sep">✦</span>
           <span class="mq" data-i18n="mq.search">🔎 Busca por nome</span><span class="mq-sep">✦</span>
           <span class="mq" data-i18n="mq.live">📡 Ao vivo</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.lyrics">📝 Letras</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.filters">🎛️ Filtros</span><span class="mq-sep">✦</span>
+          <span class="mq" data-i18n="mq.local">📁 Músicas do PC</span><span class="mq-sep">✦</span>
         </div>
       </div>
       <div class="marquee-track big" aria-hidden="true">
         <div class="marquee-row rev">
-          <span>PLAY</span><span>SKIP</span><span>LOOP</span><span>SHUFFLE</span><span>CROSSFADE</span><span>AUTOPLAY</span><span>VOLUME</span><span>QUEUE</span>
+          <span>PLAY</span><span>SKIP</span><span>LOOP</span><span>SHUFFLE</span><span>CROSSFADE</span><span>AUTOPLAY</span><span>VOLUME</span><span>QUEUE</span><span>LYRICS</span><span>FILTER</span><span>PLAYLIST</span>
         </div>
       </div>
     </section>
@@ -128,6 +131,7 @@
                   <button data-page="conn"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-i18n="lw.nav.conn">Conexões</span></button>
                   <button data-page="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><span data-i18n="lw.nav.settings">Configuração</span></button>
                   <button data-page="roles"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="lw.nav.roles">Cargos</span></button>
+                  <button data-page="playlists"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span data-i18n="lw.nav.playlists">Playlists</span></button>
                   <button data-page="downloads"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i18n="lw.nav.downloads">Downloads</span></button>
                   <button data-page="logs"><svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M10 12h6M10 16h6"/></svg><span data-i18n="lw.nav.logs">Logs</span></button>
                 </nav>
@@ -197,18 +201,30 @@
                 <section class="lw-page" data-page="settings">
                   <h4 class="lw-title" data-i18n="lw.nav.settings">Configuração</h4>
                   <p class="lw-muted" data-i18n="lw.settings_sub">As alterações são salvas automaticamente.</p>
-                  <div class="lw-card lw-set"><span data-i18n="lw.lang">🌐 Idioma</span><span class="lw-select" id="lwLangSel">Português ⌄</span></div>
+                  <div class="lw-two">
+                    <div class="lw-card lw-set"><span data-i18n="lw.lang">🌐 Idioma</span><span class="lw-select" id="lwLangSel">Português ⌄</span></div>
+                    <div class="lw-card lw-set"><span data-i18n="lw.chatlang">💬 Idioma do chat</span><span class="lw-select" data-i18n="lw.chatlang_v">Igual ao Launcher ⌄</span></div>
+                  </div>
                   <div class="lw-card lw-set"><span><span data-i18n="lw.pc">💠 Verificar meu PC</span><small data-i18n="lw.pc_sub">Mede o PC e recomenda a configuração ideal</small></span><button class="lw-btn sm" data-goto="perf" data-i18n="lw.check">〰 Verificar</button></div>
+                  <div class="lw-two">
+                  <div>
                   <div class="lw-card lw-group">
                     <div class="lw-group-h" data-i18n="lw.startup_h">INICIALIZAÇÃO</div>
                     <div class="lw-set"><span><span data-i18n="lw.startup">Inicializar com o Windows</span><small data-i18n="lw.startup_sub">Liga o Techno com o Windows quando o Discord estiver aberto.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
                     <div class="lw-set"><span><span data-i18n="lw.resume">Continuar de onde parou</span><small data-i18n="lw.resume_sub">Retoma automaticamente a música e a fila da última sessão.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
                   </div>
                   <div class="lw-card lw-group">
+                    <div class="lw-group-h" data-i18n="lw.local_h">MÚSICAS DO PC</div>
+                    <div class="lw-set"><span><span data-i18n="lw.folder">📁 Pasta de músicas</span><small data-i18n="lw.folder_sub">Aparecem no /play e tocam direto do arquivo.</small></span><span class="lw-path">D:\Music</span></div>
+                  </div>
+                  </div>
+                  <div class="lw-card lw-group">
                     <div class="lw-group-h" data-i18n="lw.features_h">RECURSOS</div>
                     <div class="lw-set"><span><span data-i18n="lw.voice">🎙️ Comando de voz</span><small data-i18n="lw.voice_sub">Fale com o bot no canal de voz.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
                     <div class="lw-set"><span><span data-i18n="lw.botvoice">🗣️ Voz do bot</span><small data-i18n="lw.botvoice_sub">O bot responde falando.</small></span><button class="lw-switch" aria-label="alternar"></button></div>
                     <div class="lw-set"><span><span data-i18n="lw.gif">🎞️ GIF da música</span><small data-i18n="lw.gif_sub">Um GIF que combina com a música no card.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
+                    <div class="lw-set"><span><span data-i18n="lw.level">🎚️ Volume nivelado</span><small data-i18n="lw.level_sub">As músicas tocam num volume parecido.</small></span><button class="lw-switch on" aria-label="alternar"></button></div>
+                  </div>
                   </div>
                 </section>
 
@@ -242,6 +258,15 @@
                     <div class="lw-perms" id="lwPerms"></div>
                   </div>
                   <div class="lw-preview" id="lwPreview">Prévia no Discord: <b>🛡️ Ana</b> pulou para a próxima música</div>
+                </section>
+
+                <!-- Playlists -->
+                <section class="lw-page" data-page="playlists">
+                  <h4 class="lw-title" data-i18n="lw.nav.playlists">Playlists</h4>
+                  <p class="lw-muted" data-i18n="lw.pl_sub">As playlists salvas no Discord com /playlist save. Renomeie, apague ou veja as músicas.</p>
+                  <div class="lw-field-l" data-i18n="lw.server_name">Servidor da Galera</div>
+                  <div id="lwPlList"></div>
+                  <p class="lw-muted lw-pl-note" data-i18n="lw.pl_note">Para tocar, use <b>/playlist play</b> no Discord.</p>
                 </section>
 
                 <!-- Downloads -->
@@ -303,7 +328,7 @@
                           <div><b data-i18n="np.vol">🔊 Volume</b><span id="npVol">80%</span></div>
                           <div><b data-i18n="np.loop">🔁 Repetição</b><span id="npLoop">Desligada</span></div>
                           <div><b data-i18n="np.xfade">⏳ Crossfade</b><span>5s</span></div>
-                          <div><b data-i18n="np.auto">♾️ Autoplay</b><span id="npAuto">Desligado</span></div>
+                          <div><b data-i18n="np.auto">♾️ Autoplay</b><span id="npAuto">Ligado</span></div>
                         </div>
                         <div class="np2-div"></div>
                         <div class="np2-prog"><span id="npBar">▰▰▰▰▱▱▱▱▱▱▱▱</span><code id="npTime">1:24 / 3:48</code></div>
@@ -404,6 +429,38 @@
             <button class="add-bot" id="addBot" data-i18n="det.addbot">＋ Adicionar bot</button>
           </article>
 
+          <!-- letra -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">📝</span><h3 data-i18n="det.lyrics">Letra na hora</h3></div>
+            <p class="tile-txt" data-i18n="det.lyrics_txt"><code>/lyrics</code> mostra a letra da música que está tocando, só para você.</p>
+            <div class="ly-box"><b>Noite de Neon</b><p id="lyTxt"></p></div>
+            <div class="ly-nav"><button id="lyPrev" aria-label="◀">◀</button><span id="lyNum">1/2</span><button id="lyNext" aria-label="▶">▶</button></div>
+          </article>
+
+          <!-- filtros -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">🎛️</span><h3 data-i18n="det.filters">Filtros de som</h3><span class="tag">/filter</span></div>
+            <div class="fx-bars" id="fxBars" aria-hidden="true"></div>
+            <p class="tile-txt fx-txt" id="fxTxt">Reforça o baixo.</p>
+            <div class="fx-btns" id="fxBtns"><button data-f="off" data-i18n="det.f_off">Desligado</button><button data-f="bass" data-i18n="det.f_bass">Graves</button><button data-f="treble" data-i18n="det.f_treble">Agudos</button><button data-f="8d">8D</button></div>
+          </article>
+
+          <!-- playlists salvas -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">💾</span><h3 data-i18n="det.pl">Playlists salvas</h3></div>
+            <p class="tile-txt" data-i18n="det.pl_txt">Salve a fila ou um link com um nome e toque quando quiser.</p>
+            <div class="pick" id="plList"></div>
+            <div class="pick-ok" id="plOk"></div>
+          </article>
+
+          <!-- músicas do PC -->
+          <article class="tile reveal">
+            <div class="tile-head"><span class="ico">📁</span><h3 data-i18n="det.local">Músicas do seu PC</h3></div>
+            <p class="tile-txt" data-i18n="det.local_txt">Escolha uma pasta e as músicas aparecem no <code>/play</code>, com 📁.</p>
+            <div class="pick" id="localList"></div>
+            <div class="pick-ok" id="localOk"></div>
+          </article>
+
           <!-- compartilhar -->
           <article class="tile reveal">
             <div class="tile-head"><span class="ico">🤝</span><h3 data-i18n="det.share">Passa para um amigo</h3></div>
@@ -416,16 +473,16 @@
           <article class="tile reveal">
             <div class="tile-head"><span class="ico">🩺</span><h3 data-i18n="det.heal">Se cuida sozinho</h3></div>
             <ul class="heal" id="heal">
-              <li data-i18n="det.heal1">⚠️ O YouTube mudou algo</li>
-              <li data-i18n="det.heal2">🔄 Atualizando o yt-dlp</li>
-              <li data-i18n="det.heal3">♻️ Reiniciando sem ninguém tocando</li>
-              <li data-i18n="det.heal4">✅ Tocando de novo</li>
+              <li data-i18n="det.heal1">🔄 O YouTube mudou? Ele se atualiza</li>
+              <li data-i18n="det.heal2">♻️ O bot caiu? Liga de novo</li>
+              <li data-i18n="det.heal3">🔊 A voz travou? Reconecta</li>
+              <li data-i18n="det.heal4">⏪ Atualização com defeito? Desfaz</li>
             </ul>
           </article>
 
           <!-- idiomas -->
           <article class="tile t-lang reveal">
-            <div class="tile-head"><span class="ico">🌎</span><h3 data-i18n="det.langs">4 idiomas</h3></div>
+            <div class="tile-head"><span class="ico">🌎</span><h3 data-i18n="det.langs">4 idiomas, no Launcher e no chat</h3></div>
             <div class="lang-word" id="langWord">Tocando agora</div>
             <div class="lang-pills" id="langPills"><span class="on">PT</span><span>EN</span><span>ES</span><span>中文</span></div>
           </article>
@@ -512,9 +569,9 @@
     </div>
   </footer>
 
-  <script src="i18n.js?v=20"></script>
-  <script src="audio.js?v=20"></script>
-  <script src="script.js?v=20"></script>
-  <script src="demos.js?v=20"></script>
+  <script src="i18n.js?v=21"></script>
+  <script src="audio.js?v=21"></script>
+  <script src="script.js?v=21"></script>
+  <script src="demos.js?v=21"></script>
 </body>
 </html>
