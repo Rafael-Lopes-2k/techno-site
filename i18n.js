@@ -1,6 +1,6 @@
-// Techno: textos do site nos 4 idiomas do Launcher (português, inglês, espanhol e chinês simplificado).
-// Cada chave tem [pt, en, es, zh]. No HTML, data-i18n="chave" troca o conteúdo do elemento;
-// no JS, I18N.t("chave", { variavel }) devolve o texto no idioma atual.
+// Techno: the site's texts in the Launcher's 4 languages (Portuguese, English, Spanish and Simplified Chinese).
+// Each key has [pt, en, es, zh]. In the HTML, data-i18n="key" replaces the element's content;
+// in the JS, I18N.t("key", { variable }) returns the text in the current language.
 window.I18N = (() => {
   const LANGS = ["pt", "en", "es", "zh"];
   const NAMES = { pt: "Português", en: "English", es: "Español", zh: "中文（简体）" };
@@ -8,7 +8,7 @@ window.I18N = (() => {
   const HTML_LANG = { pt: "pt-BR", en: "en", es: "es", zh: "zh-CN" };
 
   const D = {
-    // ---------- página ----------
+    // ---------- page ----------
     "meta.title": ["Techno: o DJ do seu servidor no Discord", "Techno: the DJ for your Discord server", "Techno: el DJ de tu servidor de Discord", "Techno：你的 Discord 服务器 DJ"],
     "meta.desc": ["Bot de música para Discord que roda no seu PC. Grátis, código aberto, com comando de voz, crossfade e vários bots ao mesmo tempo.",
       "A Discord music bot that runs on your PC. Free and open source, with voice commands, crossfade and several bots at once.",
@@ -16,7 +16,7 @@ window.I18N = (() => {
       "在你的电脑上运行的 Discord 音乐机器人。免费开源，支持语音命令、交叉淡入淡出，还能同时运行多个机器人。"],
     "lang.label": ["Idioma", "Language", "Idioma", "语言"],
 
-    // ---------- navegação ----------
+    // ---------- navigation ----------
     "nav.acao": ["Em ação", "In action", "En acción", "实际效果"],
     "nav.cmds": ["Comandos", "Commands", "Comandos", "命令"],
     "nav.start": ["Começar", "Get started", "Empezar", "开始使用"],
@@ -38,7 +38,7 @@ window.I18N = (() => {
     "hero.pill_wait": ["Clique em qualquer lugar para soltar o som", "Click anywhere to start the music", "Haz clic en cualquier parte para poner música", "点击任意位置播放音乐"],
     "orb.voice": ["🎙️ “DJ, toca…”", "🎙️ “DJ, play…”", "🎙️ “DJ, pon…”", "🎙️ “DJ, play…”"],
 
-    // ---------- faixa rolante ----------
+    // ---------- scrolling strip ----------
     "mq.links": ["🔗 Links", "🔗 Links", "🔗 Enlaces", "🔗 链接"],
     "mq.playlists": ["📃 Playlists", "📃 Playlists", "📃 Listas", "📃 歌单"],
     "mq.search": ["🔎 Busca por nome", "🔎 Search by name", "🔎 Búsqueda por nombre", "🔎 按名称搜索"],
@@ -47,7 +47,7 @@ window.I18N = (() => {
     "mq.filters": ["🎛️ Filtros", "🎛️ Filters", "🎛️ Filtros", "🎛️ 滤镜"],
     "mq.local": ["📁 Músicas do PC", "📁 Music on your PC", "📁 Música de tu PC", "📁 电脑里的音乐"],
 
-    // ---------- em ação ----------
+    // ---------- in action ----------
     "acao.kicker": ["Em ação", "In action", "En acción", "实际效果"],
     "acao.h2": ['Não leia. <span class="grad">Clique.</span>', 'Don’t read. <span class="grad">Click.</span>', 'No leas. <span class="grad">Haz clic.</span>', '别光看，<span class="grad">点一点。</span>'],
 
@@ -193,7 +193,7 @@ window.I18N = (() => {
     "log.info": ["INFO ", "INFO ", "INFO ", "信息 "],
     "log.warnTag": ["AVISO", "WARN ", "AVISO", "警告 "],
 
-    // 02 Tocando agora
+    // 02 Now playing
     "ch2.title": ['Tudo o que importa, <span class="grad">num card só.</span>', 'Everything that matters, <span class="grad">in one card.</span>', 'Todo lo que importa, <span class="grad">en una sola tarjeta.</span>', '重要的一切，<span class="grad">尽在一张卡片。</span>'],
     "ch2.sub": ["A mensagem “Tocando agora” é um controle remoto completo. Todos os botões do card funcionam.", "The “Now playing” message is a full remote control. Every button on the card works.", "El mensaje “Sonando ahora” es un control remoto completo. Todos los botones de la tarjeta funcionan.", "“正在播放”消息就是一个完整的遥控器。卡片上的每个按钮都能用。"],
     "ch2.as": ["Clicando como:", "Clicking as:", "Haciendo clic como:", "当前身份："],
@@ -251,7 +251,7 @@ window.I18N = (() => {
     "vote.back_v": ["voltar", "go back to", "volver a", "回到"],
     "vote.shuffle_v": ["embaralhar a fila em", "shuffle the queue on", "mezclar la cola en", "打乱队列，当前为"],
 
-    // 03 Comando de voz
+    // 03 Voice commands
     "ch3.title": ['Fala que <span class="grad">ele obedece.</span>', 'Say it and <span class="grad">it obeys.</span>', 'Dilo y <span class="grad">te obedece.</span>', '你一开口，<span class="grad">它就照做。</span>'],
     "ch3.sub": ["Diga “DJ” e o comando, no meio do jogo. O bot entende, faz e responde falando, com a música abaixando enquanto ele fala.",
       "Say “DJ” and the command, right in the middle of a game. The bot understands, does it and answers out loud, lowering the music while it speaks.",
@@ -273,7 +273,7 @@ window.I18N = (() => {
     "vs.reply_s": ["Voz do bot", "Bot voice", "Voz del bot", "机器人语音"],
     "vs.music": ["🎵 Música", "🎵 Music", "🎵 Música", "🎵 音乐"],
     "vs.botvoice": ["🤖 Voz do bot", "🤖 Bot voice", "🤖 Voz del bot", "🤖 机器人语音"],
-    // frases: [o que a pessoa fala, o que o bot faz]; em chinês o comando de voz é falado em inglês (como no bot)
+    // phrases: [what the person says, what the bot does]; in Chinese the voice command is spoken in English (as in the bot)
     "vs.phrases": [
       [["DJ, toca algo animado", "🎶 Tocando agora: <b>Pista Infinita</b>"], ["DJ, pausa", "⏸️ Pausado"], ["DJ, pula", "⏭️ Próxima: <b>Luz da Cidade</b>"], ["DJ, aumenta", "🔊 Volume em 90%"], ["DJ, busca lo-fi", "🔎 Achei 5. Qual você quer?"], ["opção 2", "✅ <b>{pick}</b> foi para a fila"], ["DJ, não é essa", "🔄 Trocada pela próxima da busca"], ["DJ, repete a fila", "🔁 Repetindo a fila inteira"], ["DJ, liga o grave", "🎛️ Filtro <b>Graves</b> ligado"]],
       [["DJ, play something upbeat", "🎶 Now playing: <b>Pista Infinita</b>"], ["DJ, pause", "⏸️ Paused"], ["DJ, skip", "⏭️ Next: <b>Luz da Cidade</b>"], ["DJ, turn it up", "🔊 Volume at 90%"], ["DJ, search lo-fi", "🔎 Found 5. Which one?"], ["option 2", "✅ <b>{pick}</b> added to the queue"], ["DJ, not that one", "🔄 Swapped for the next search result"], ["DJ, repeat the queue", "🔁 Repeating the whole queue"], ["DJ, bass", "🎛️ <b>Bass</b> filter on"]],
@@ -285,7 +285,7 @@ window.I18N = (() => {
       ["Lo-Fi Beats 24h", "Lo-Fi para estudiar", "Lluvia y Lo-Fi", "Lo-Fi Jazz Café", "Noche Lo-Fi"],
       ["Lo-Fi Beats 24h", "学习用 Lo-Fi", "雨声与 Lo-Fi", "Lo-Fi 爵士咖啡馆", "Lo-Fi 之夜"]],
 
-    // detalhes
+    // details
     "det.title": ['E os detalhes que <span class="grad">fazem diferença.</span>', 'And the details that <span class="grad">make a difference.</span>', 'Y los detalles que <span class="grad">marcan la diferencia.</span>', '还有那些<span class="grad">贴心的细节。</span>'],
     "det.xfade": ["Crossfade", "Crossfade", "Crossfade", "交叉淡入淡出"],
     "det.hardcut": ["corte seco", "hard cut", "corte seco", "直接切换"],
@@ -329,7 +329,7 @@ window.I18N = (() => {
     "det.local_txt": ["Escolha uma pasta e as músicas aparecem no <code>/play</code>, com 📁.", "Pick a folder and its songs show up in <code>/play</code>, with 📁.", "Elige una carpeta y sus canciones aparecen en <code>/play</code>, con 📁.", "选择一个文件夹，里面的歌曲就会以 📁 出现在 <code>/play</code> 中。"],
     "det.local_ok": ["✅ <b>{name}</b> foi para a fila", "✅ <b>{name}</b> added to the queue", "✅ <b>{name}</b> añadida a la cola", "✅ <b>{name}</b> 已加入队列"],
 
-    // comandos
+    // commands
     "cmd.kicker": ["Comandos", "Commands", "Comandos", "命令"],
     "cmd.h2": ['Digite <span class="grad">/</span> e pronto', 'Type <span class="grad">/</span> and go', 'Escribe <span class="grad">/</span> y listo', '输入 <span class="grad">/</span> 即可'],
     "cmd.someone": ["@alguém", "@someone", "@alguien", "@某人"],
@@ -339,7 +339,7 @@ window.I18N = (() => {
       ["🎶 Sonando ahora: <b>Noite de Neon</b>", "⏭️ Saltó y ya suena: <b>Maré Alta</b>", "⏸️ En pausa", "▶️ Continuando donde se quedó", "⏭️ Siguiente: <b>Luz da Cidade</b>", "⏮️ Volvió a: <b>Noite de Neon</b>", "⏩ Fue a 2:30", "📋 12 canciones en la cola, 48 minutos en total", "🎶 <b>Pista Infinita</b>: 1:12 de 3:21", "📝 <b>Pista Infinita</b>: letra enviada solo a ti", "🔀 Cola mezclada", "🗑️ Quitada de la cola: <b>Batida do Norte</b>", "🧹 Cola vaciada", "💾 Playlist <b>festa</b> guardada con 12 canciones", "🔊 Volumen al 80%", "🔁 Repitiendo la cola", "♾️ Autoplay activado: cuando acabe la cola, pondré parecidas", "🎚️ Crossfade de 5 segundos", "🎛️ Filtro <b>8D</b> activado", "⏹️ Paré y vacié la cola", "👋 Salí del canal de voz", "🚫 Esa persona ya no puede usar el bot", "✅ Esa persona puede usar el bot de nuevo", "🚫 1 persona bloqueada: quedan 2 h", "🛡️ Tu rol es <b>Moderador</b>, y esto es lo que puedes hacer", "🎧 Esa persona ahora tiene el rol <b>DJ</b>", "👤 Esa persona ya no tiene el rol <b>DJ</b>", "📖 Envié la lista de comandos", "🔇 Los comandos de voz ya no te escuchan", "🎙️ Lo que puedes decir con los comandos de voz"],
       ["🎶 正在播放：<b>Noite de Neon</b>", "⏭️ 已跳过，正在播放：<b>Maré Alta</b>", "⏸️ 已暂停", "▶️ 从暂停处继续", "⏭️ 下一首：<b>Luz da Cidade</b>", "⏮️ 回到：<b>Noite de Neon</b>", "⏩ 已跳到 2:30", "📋 队列中有 12 首歌，共 48 分钟", "🎶 <b>Pista Infinita</b>：1:12 / 3:21", "📝 <b>Pista Infinita</b>：歌词仅发送给你", "🔀 队列已打乱", "🗑️ 已从队列移除：<b>Batida do Norte</b>", "🧹 队列已清空", "💾 歌单 <b>festa</b> 已保存，共 12 首歌", "🔊 音量 80%", "🔁 正在循环队列", "♾️ 自动播放已开启：队列结束后我会播放相似的歌曲", "🎚️ 5 秒交叉淡入淡出", "🎛️ 已开启 <b>8D</b> 滤镜", "⏹️ 已停止并清空队列", "👋 已离开语音频道", "🚫 此人无法再使用机器人", "✅ 此人可以重新使用机器人", "🚫 已封禁 1 人：剩余 2 小时", "🛡️ 你的身份组是<b>版主</b>，这是你能做的事", "🎧 此人已加入 <b>DJ</b> 身份组", "👤 此人已离开 <b>DJ</b> 身份组", "📖 已发送命令列表", "🔇 语音命令不再听你说话", "🎙️ 语音命令可以说什么"]],
 
-    // começar
+    // get started
     "start.kicker": ["Começar", "Get started", "Empezar", "开始使用"],
     "start.h2": ['No ar em <span class="grad">3 passos</span>', 'Live in <span class="grad">3 steps</span>', 'En marcha en <span class="grad">3 pasos</span>', '<span class="grad">3 步</span>即可上线'],
     "start.s1": ["Baixe", "Download", "Descarga", "下载"],
@@ -349,7 +349,7 @@ window.I18N = (() => {
     "start.s3": ["Iniciar", "Start", "Inicia", "启动"],
     "start.s3p": ["Cole o token, aperte Iniciar e use <code>/play</code>.", "Paste the token, press Start and use <code>/play</code>.", "Pega el token, pulsa Iniciar y usa <code>/play</code>.", "粘贴令牌，点击启动，然后使用 <code>/play</code>。"],
 
-    // dúvidas
+    // FAQ
     "faq.kicker": ["Dúvidas", "FAQ", "Dudas", "常见问题"],
     "faq.h2": ["Rapidinho", "Quick answers", "En corto", "快速解答"],
     "faq.q1": ["É grátis mesmo?", "Is it really free?", "¿De verdad es gratis?", "真的免费吗？"],
@@ -361,7 +361,7 @@ window.I18N = (() => {
     "faq.q4": ["Funciona no Mac ou no Linux?", "Does it work on Mac or Linux?", "¿Funciona en Mac o Linux?", "支持 Mac 或 Linux 吗？"],
     "faq.a4": ["Por enquanto, só no Windows.", "For now, Windows only.", "Por ahora, solo en Windows.", "目前仅支持 Windows。"],
 
-    // final e rodapé
+    // ending and footer
     "final.h2": ["Bora colocar música<br>no servidor?", "Ready to bring music<br>to your server?", "¿Ponemos música<br>en el servidor?", "给服务器<br>来点音乐吧？"],
     "final.code": ["Ver o código", "See the code", "Ver el código", "查看代码"],
     "foot.txt": ["Código aberto sob a licença MIT. Não é afiliado ao Discord.", "Open source under the MIT license. Not affiliated with Discord.", "Código abierto bajo la licencia MIT. No está afiliado a Discord.", "基于 MIT 许可证开源。与 Discord 无关联。"],
@@ -371,7 +371,7 @@ window.I18N = (() => {
 
   const saved = (() => { try { return localStorage.getItem("techno-lang"); } catch (_) { return null; } })();
   const nav = (navigator.language || "pt").slice(0, 2).toLowerCase();
-  const asked = new URLSearchParams(location.search).get("lang"); // link direto: ?lang=en
+  const asked = new URLSearchParams(location.search).get("lang"); // direct link: ?lang=en
   let lang = LANGS.includes(asked) ? asked : LANGS.includes(saved) ? saved : LANGS.includes(nav) ? nav : "pt";
   const listeners = new Set();
 

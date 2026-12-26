@@ -1,8 +1,8 @@
-// Techno: animações e demonstrações interativas da página
+// Techno: the page's animations and interactive demos
 (() => {
   const A = window.TechnoAudio;
-  // Com "menos movimento" pedido pelo sistema (ex.: animações do Windows desligadas), a página fica calma,
-  // mas apertar o play é um pedido explícito de movimento: aí tudo anima junto com a música.
+  // With "reduced motion" requested by the system (e.g. Windows animations turned off), the page stays calm,
+  // but pressing play is an explicit request for motion: then everything animates along with the music.
   const reduceMQ = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const calm = () => reduceMQ && !A.isPlaying();
   const root = document.documentElement;
@@ -13,14 +13,14 @@
   const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
   const I = window.I18N, t = I.t;
 
-  function neonAt(k) { // k de 0 a 1 → cor do degradê ciano → roxo → rosa
+  function neonAt(k) { // k from 0 to 1 → color of the cyan → purple → pink gradient
     k = Math.max(0, Math.min(1, k));
     const [a, b, t] = k < 0.5 ? [NEON[0], NEON[1], k * 2] : [NEON[1], NEON[2], (k - 0.5) * 2];
     return a.map((v, i) => Math.round(v + (b[i] - v) * t));
   }
   const rgba = (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
-  // canvas nítido em telas de alta densidade
+  // sharp canvas on high-density screens
   function fit(cv) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = cv.clientWidth, h = cv.clientHeight;
@@ -32,12 +32,12 @@
     return { ctx, w, h };
   }
 
-  // só desenha o que está na tela
+  // only draws what is on screen
   const visible = new Set();
   const visIO0 = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-  const visIO = { observe: el => { visible.add(el); visIO0.observe(el); } }; // desenha já no 1º quadro; o observador tira o que estiver fora da tela
+  const visIO = { observe: el => { visible.add(el); visIO0.observe(el); } }; // draws from the 1st frame; the observer removes whatever is off screen
 
-  // =============== som: botões ===============
+  // =============== sound: buttons ===============
   $$(".js-sound").forEach(b => b.addEventListener("click", () => A.toggle()));
   function soundUI() {
     const on = A.isPlaying();
@@ -51,7 +51,7 @@
   A.onChange(soundUI);
   I.onChange(soundUI);
 
-  // =============== idioma ===============
+  // =============== language ===============
   const langBtn = $("#langBtn"), langMenu = $("#langMenu"), langCode = $("#langCode");
   I.LANGS.forEach(l => {
     const li = document.createElement("li");
@@ -83,7 +83,7 @@
   I.onChange(markLang);
   I.apply(); markLang(); soundUI();
 
-  // =============== fundo: ondas sonoras ===============
+  // =============== background: sound waves ===============
   const waves = $("#waves");
   let mouseX = -9999, mouseY = -9999;
   window.addEventListener("pointermove", e => { mouseX = e.clientX; mouseY = e.clientY; }, { passive: true });
@@ -112,19 +112,19 @@
     }
   }
 
-  // =============== orbe: visualizador circular ===============
+  // =============== orb: circular visualizer ===============
   const orb = $("#orb");
   visIO.observe(orb);
   function drawOrb(t, beat, spec) {
     const { ctx, w } = fit(orb);
     const S = w, c = S / 2, R = S * 0.25;
     ctx.clearRect(0, 0, S, S);
-    // brilho interno
+    // inner glow
     const g = ctx.createRadialGradient(c, c, R * 0.6, c, c, R * 1.9);
     g.addColorStop(0, `rgba(124,108,255,${0.28 + beat * 0.35})`);
     g.addColorStop(1, "rgba(124,108,255,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R * 1.9, 0, Math.PI * 2); ctx.fill();
-    // barras em volta (espelhadas, simétricas)
+    // bars around it (mirrored, symmetrical)
     const N = 96, half = N / 2;
     ctx.lineCap = "round"; ctx.lineWidth = Math.max(2, S * 0.011);
     for (let i = 0; i < N; i++) {
@@ -142,7 +142,7 @@
       ctx.stroke();
     }
     ctx.shadowBlur = 0;
-    // anéis girando
+    // spinning rings
     ctx.setLineDash([2, 10]); ctx.lineWidth = 2;
     ctx.strokeStyle = "rgba(197,201,214,.25)";
     ctx.beginPath(); ctx.arc(c, c, S * 0.47, t * 0.2, t * 0.2 + Math.PI * 2); ctx.stroke();
@@ -151,7 +151,7 @@
     ctx.beginPath(); ctx.arc(c, c, R * (1 + beat * 0.08), 0, Math.PI * 2); ctx.stroke();
   }
 
-  // =============== barras: faixa do hero e CTA final ===============
+  // =============== bars: hero strip and final CTA ===============
   const strip = $("#strip"), finalEq = $("#finalEq");
   visIO.observe(strip); visIO.observe(finalEq);
   function drawBars(cv, spec, mirror) {
@@ -175,7 +175,7 @@
     }
   }
 
-  // =============== notas musicais ===============
+  // =============== musical notes ===============
   const notesBox = $("#notes"), hero = $("#hero");
   const SYMS = ["♪", "♫", "♬", "♩"], COLS = ["#3EE2EC", "#7C6CFF", "#EC5CC8", "#F2F4F8"];
   let heroVisible = true;
@@ -214,7 +214,7 @@
   setInterval(() => { if (heroVisible && !document.hidden && !A.isPlaying()) spawnNote(); }, 900);
   hero.addEventListener("pointerdown", e => { if (!e.target.closest("a")) burst(e.clientX, e.clientY); });
 
-  // =============== quadro a quadro ===============
+  // =============== frame by frame ===============
   let smooth = 0, lastPeak = 0;
   function frame(now) {
     const t = now / 1000;
@@ -231,8 +231,8 @@
     requestAnimationFrame(frame);
   }
 
-  // =============== carrosséis sem buraco ===============
-  // Cada linha anda o próprio tamanho; com cópias suficientes para cobrir a tela, o fim emenda no começo.
+  // =============== carousels without gaps ===============
+  // Each row moves its own length; with enough copies to cover the screen, the end joins the start.
   $$(".marquee-track").forEach(track => {
     const row = track.querySelector(".marquee-row");
     const copies = Math.ceil(Math.max(window.innerWidth, 1920) / Math.max(row.offsetWidth, 1)) + 1;
@@ -243,7 +243,7 @@
     }
   });
 
-  // =============== navegação ===============
+  // =============== navigation ===============
   const nav = $(".nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 10);
   window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
@@ -265,7 +265,7 @@
     const span = 30, sec = +xfRange.value, ts = 15 - sec / 2, te = 15 + sec / 2;
     const envA = s => sec === 0 ? (s < 15 ? 1 : 0) : s < ts ? 1 : s > te ? 0 : 1 - (s - ts) / sec;
     const envB = s => sec === 0 ? (s < 15 ? 0 : 1) : s < ts ? 0 : s > te ? 1 : (s - ts) / sec;
-    if (sec > 0) { // área da mistura
+    if (sec > 0) { // mixing area
       ctx.fillStyle = "rgba(124,108,255,.12)";
       ctx.fillRect(ts / span * w, 0, sec / span * w, h);
     }
@@ -278,12 +278,12 @@
       ctx.fillStyle = "rgba(236,92,200,.75)"; ctx.fillRect(x, mid - b, step - 1.5, b * 2);
     }
     ctx.globalCompositeOperation = "source-over";
-    const px = ((t * 5) % span) / span * w; // agulha andando
+    const px = ((t * 5) % span) / span * w; // moving needle
     ctx.fillStyle = "#fff"; ctx.shadowColor = "#fff"; ctx.shadowBlur = 10;
     ctx.fillRect(px - 1, 0, 2, h); ctx.shadowBlur = 0;
   }
 
-  // =============== demo: vários bots ===============
+  // =============== demo: several bots ===============
   const EXTRA = [
     { ch: "ch.karaoke", song: "Maré Alta", hue: 220 },
     { ch: "ch.lofi", song: "Céu de Vinil", hue: 300 },
@@ -296,11 +296,11 @@
     li.className = "vc";
     li.innerHTML = `<span class="vc-name">🔊 <span data-i18n="${b.ch}">${t(b.ch)}</span></span><div class="vc-bot"><img src="assets/icon.png" alt="" style="filter:hue-rotate(${b.hue}deg)"><span>${b.song}</span><span class="mini-eq on"><i></i><i></i><i></i><i></i></span></div>`;
     vcList.appendChild(li);
-    vcList.scrollTop = vcList.scrollHeight; // mostra o canal novo
+    vcList.scrollTop = vcList.scrollHeight; // shows the new channel
     if (!EXTRA.length) { addBot.disabled = true; addBot.dataset.i18n = "det.more"; addBot.innerHTML = t("det.more"); }
   });
 
-  // =============== demo: continua de onde parou ===============
+  // =============== demo: resumes where it left off ===============
   const R = { pos: 134, d: 245, on: true };
   const rTile = $("#resumeTile"), rFill = $("#rFill"), rTime = $("#rTime"), rToast = $("#rToast"), powerTxt = $("#powerTxt"), powerBtn = $("#powerBtn");
   let powerKey = "det.off", rToastPos = 0;
@@ -324,7 +324,7 @@
     }
   });
 
-  // =============== demo: idiomas ===============
+  // =============== demo: languages ===============
   const WORDS = ["Tocando agora", "Now playing", "Sonando ahora", "正在播放"];
   const langWord = $("#langWord"), langPills = [...$$("#langPills span")];
   let li = 0;
@@ -338,8 +338,8 @@
   I.onChange(l => { clearInterval(langAuto); setLang(I.LANGS.indexOf(l)); langAuto = setInterval(() => setLang((li + 1) % WORDS.length), 4000); });
   langPills.forEach((p, k) => { p.style.cursor = "pointer"; p.addEventListener("click", () => { clearInterval(langAuto); setLang(k); langAuto = setInterval(() => setLang((li + 1) % WORDS.length), 4000); }); });
 
-  // =============== comandos: digitando no Discord ===============
-  // [botão, o que é digitado]; a resposta vem de I18N (cmd.r), na mesma ordem
+  // =============== commands: typing on Discord ===============
+  // [button, what is typed]; the reply comes from I18N (cmd.r), in the same order
   const CMDS = [
     ["/play", "/play noite de neon"],
     ["/playskip", "/playskip maré alta"],
@@ -398,7 +398,7 @@
   replyTxt.innerHTML = t("cmd.r")[0];
   I.onChange(() => { replyTxt.innerHTML = t("cmd.r")[cmdI]; });
 
-  // =============== aparecer ao rolar ===============
+  // =============== appear on scroll ===============
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add("in");
@@ -406,7 +406,7 @@
   }), { threshold: 0.15 });
   $$(".reveal").forEach(el => io.observe(el));
 
-  // =============== música ao entrar no site ===============
+  // =============== music when entering the site ===============
   const hint = $(".hint");
   let waiting = false;
   const pill = document.createElement("button");

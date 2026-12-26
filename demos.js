@@ -1,11 +1,11 @@
-// Techno: demonstrações da seção "Em ação" (Launcher, Tocando agora, Comando de voz e detalhes)
+// Techno: demos of the "In action" section (Launcher, Now playing, Voice commands and details)
 (() => {
   const A = window.TechnoAudio;
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
   const wait = ms => new Promise(r => setTimeout(r, ms));
   const fmt = s => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-  const I = window.I18N, T = I.t; // "t" aqui é o tempo das animações
+  const I = window.I18N, T = I.t; // "t" here is the animations' time
   const comma = x => (I.lang === "pt" || I.lang === "es" ? x.replace(".", ",") : x);
   const NEON = [[62, 226, 236], [124, 108, 255], [236, 92, 200]];
   const neonAt = k => {
@@ -36,7 +36,7 @@
   const dragHint = document.createElement("p");
   dragHint.className = "lw-drag"; dragHint.dataset.i18n = "lw.drag"; dragHint.textContent = T("lw.drag");
   lwFrame.after(dragHint);
-  // encolhe para caber; em tela pequena, para em 60% (legível) e dá para arrastar para o lado
+  // shrinks to fit; on a small screen, stops at 60% (readable) and can be dragged sideways
   function scaleLauncher() {
     const fitS = scaleBox.clientWidth / 1100, s = Math.min(1, Math.max(0.6, fitS));
     lw.style.transform = `scale(${s})`;
@@ -60,7 +60,7 @@
   navBtns.forEach(b => b.addEventListener("click", () => { userTouched = Date.now(); goPage(b.dataset.page); }));
   $$("[data-goto]").forEach(b => b.addEventListener("click", () => { userTouched = Date.now(); goPage(b.dataset.goto); }));
   lw.addEventListener("pointerdown", () => { userTouched = Date.now(); });
-  // passeio automático pelas páginas enquanto ninguém mexe
+  // automatic tour of the pages while nobody interacts
   const TOUR = ["home", "conn", "roles", "playlists", "perf", "downloads", "logs", "settings", "bots"];
   let tourI = 0;
   setInterval(() => {
@@ -72,8 +72,8 @@
   let toastT;
   function lToast(msg) { lwToast.textContent = msg; lwToast.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => lwToast.classList.remove("show"), 2200); }
 
-  // Início: Iniciar / Parar
-  // Uma lista só de bots: Início, Bots e Conexões mostram sempre os mesmos
+  // Home: Start / Stop
+  // A single list of bots: Home, Bots and Connections always show the same ones
   const BOTS = [
     { name: "Techno", hue: 0, ch: "ch.games", up: 96, down: 1450 },
     { name: "Techno 2", hue: 110, ch: "ch.study", up: 88, down: 980 },
@@ -116,7 +116,7 @@
     }
     busy = false;
   });
-  // plataformas: testam ao abrir a página Início
+  // platforms: tested when the Home page opens
   const plats = [...$$("#lwPlats span")];
   async function testPlats() {
     plats.forEach(p => { p.classList.remove("done"); p.classList.add("testing"); });
@@ -126,7 +126,7 @@
   onEnter.home = testPlats;
   testPlats();
 
-  // Bots: adicionar
+  // Bots: add
   $("#lwAddBot").addEventListener("click", () => {
     const n = MORE_BOTS.shift();
     if (!n) { lToast(T("lw.limit")); return; }
@@ -136,7 +136,7 @@
   });
   renderBots(false);
 
-  // Conexões: tráfego ao vivo
+  // Connections: live traffic
   let totalMB = 148;
   setInterval(() => {
     if (page !== "conn") return;
@@ -148,10 +148,10 @@
     $("#lwTotal").textContent = comma(totalMB.toFixed(1)) + " MB";
   }, 1000);
 
-  // Configuração: chaves
+  // Settings: switches
   $$(".lw-switch").forEach(s => s.addEventListener("click", () => { s.classList.toggle("on"); lToast(T("lw.saved")); }));
 
-  // Desempenho: mede ao entrar
+  // Performance: measures on entry
   onEnter.perf = async () => {
     const g = $("#lwGauge"), gt = $("#lwGaugeTxt"), v = $("#lwVerdict");
     g.style.strokeDashoffset = 157; gt.textContent = "…"; v.className = "lw-verdict"; v.dataset.i18n = "lw.measuring"; v.textContent = T("lw.measuring"); gt.removeAttribute("data-i18n");
@@ -164,9 +164,9 @@
     v.className = "lw-verdict ok"; v.dataset.i18n = "lw.verdict"; v.textContent = T("lw.verdict");
   };
 
-  // Cargos: grade de permissões clicável
+  // Roles: clickable permission grid
   const PERMS = [["perm.sec_music", ["perm.play", "perm.pause", "perm.skip", "perm.back", "perm.filter"]], ["perm.sec_queue", ["perm.shuffle", "perm.remove", "perm.clear", "perm.save"]], ["perm.sec_mod", ["perm.ban", "perm.assign"]]];
-  const NO_VOTE = ["perm.save", "perm.assign"]; // como no Techno: decisão de moderador não vai a votação
+  const NO_VOTE = ["perm.save", "perm.assign"]; // as in Techno: a moderator's decision does not go to a vote
   const ROLE_DEFAULT = {
     todos: ["allow", "allow", "vote", "vote", "deny", "allow", "deny", "deny", "deny", "deny", "deny"],
     admin: Array(11).fill("allow"),
@@ -204,14 +204,14 @@
   }));
   renderPerms();
 
-  // Playlists: as salvas no servidor
+  // Playlists: the ones saved in the server
   const SAVED = [{ n: 24, kind: "lw.pl_queue", who: "Ana" }, { n: 58, kind: "lw.pl_link", who: "Leo" }, { n: 31, kind: "lw.pl_queue", who: "Bia" }];
   const renderPlaylists = () => {
     $("#lwPlList").innerHTML = SAVED.map((p, i) => `<div class="lw-pl"><span class="lw-pl-ico">🎶</span><div><b>${T("det.pl_names")[i]}</b><small>${T(p.kind)} · ${T("lw.pl_by", { who: p.who })}</small></div><small>${T("np.songs_many", { n: p.n })}</small><span class="lw-fbtn">🗑</span></div>`).join("");
   };
   renderPlaylists();
 
-  // Downloads: barra andando
+  // Downloads: moving bar
   let dl = 18;
   setInterval(() => {
     if (page !== "downloads") return;
@@ -222,7 +222,7 @@
     $("#lwDl1s").classList.toggle("ok", dl >= 100);
   }, 600);
 
-  // Logs: linhas chegando
+  // Logs: lines arriving
   const LOG_KIND = ["i", "i", "ok", "i", "i", "i", "w", "ok", "i", "i", "ok", "i"];
   let logI = 0;
   const logBox = $("#lwLog");
@@ -239,7 +239,7 @@
   setInterval(() => { if (page === "logs") addLog(); }, 900);
 
   // =====================================================================
-  // 02 · TOCANDO AGORA
+  // 02 · NOW PLAYING
   // =====================================================================
   const SONGS = [
     { t: "Noite de Neon", a: "Synth Wave Club", d: 228, c: ["#2A1F6B", "#E25BC6"] },
@@ -285,7 +285,7 @@
     reply.style.animation = "none"; void reply.offsetWidth; reply.style.animation = "";
     clearTimeout(replyT); if (!keep) replyT = setTimeout(() => (reply.hidden = true), 3200);
   }
-  // votação (quando quem clica é Membro e a ação é "por votação")
+  // voting (when whoever clicks is a Member and the action is "by vote")
   let voting = false;
   async function vote(action, run) {
     if (voting) { say(T("vote.busy")); return; }
@@ -325,7 +325,7 @@
   $$("#roleSwitch button").forEach(b => b.addEventListener("click", () => {
     N.as = b.dataset.as; $$("#roleSwitch button").forEach(x => x.classList.toggle("on", x === b));
   }));
-  // destacar partes do card ao passar o mouse nas explicações
+  // highlight parts of the card when hovering over the explanations
   $$("#callouts li").forEach(li => {
     const z = $(`[data-zone="${li.dataset.hl}"]`);
     li.addEventListener("mouseenter", () => z && z.classList.add("hl"));
@@ -333,7 +333,7 @@
   });
   renderNP();
 
-  // "GIF" da música: cena animada que dança com a batida
+  // the song's "GIF": an animated scene that dances to the beat
   const gif = watch(el("npGif"));
   function drawGif(t, beat) {
     const { ctx, w, h } = fit(gif);
@@ -341,14 +341,14 @@
     const g = ctx.createLinearGradient(0, 0, w, h); g.addColorStop(0, s.c[0]); g.addColorStop(1, "#0B0D16");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     const spec = A.spectrum(32), paused = N.paused || N.stopped;
-    // luzes de palco
+    // stage lights
     for (let k = 0; k < 3; k++) {
       const x = w * (0.2 + k * 0.3) + Math.sin(t * (1 + k * 0.3)) * 40;
       const lg = ctx.createRadialGradient(x, 0, 0, x, 0, h * 1.2);
       lg.addColorStop(0, rgba(neonAt(k / 2), paused ? 0.12 : 0.28 + beat * 0.3)); lg.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h);
     }
-    // pista: barras
+    // dance floor: bars
     const n = 32, bw = w / n;
     for (let i = 0; i < n; i++) {
       const v = paused ? 0.05 : spec[Math.abs(i - n / 2) * 2 % 32];
@@ -356,7 +356,7 @@
       ctx.fillStyle = rgba(neonAt(i / n), 0.85);
       ctx.fillRect(i * bw + 2, h - bh, bw - 4, bh);
     }
-    // mascote pulando no meio
+    // mascot jumping in the middle
     const img = gifImg;
     if (img.complete) {
       const size = h * 0.55 * (1 + (paused ? 0 : beat * 0.12));
@@ -367,9 +367,9 @@
   const gifImg = new Image(); gifImg.src = "assets/icon.png";
 
   // =====================================================================
-  // 03 · COMANDO DE VOZ
+  // 03 · VOICE COMMANDS
   // =====================================================================
-  // o texto vem do idioma atual; aqui ficam só os detalhes de cada frase
+  // the text comes from the current language; only each phrase's details live here
   const PHRASES = [{}, {}, {}, {}, { list: true }, { pick: 1 }, {}, {}, {}];
   const phrase = i => { const [say, act] = T("vs.phrases")[i]; return { ...PHRASES[i], say, act: act.replace("{pick}", T("vs.results")[1]) }; };
   const phrasesBox = $("#phrases"), sayBox = $("#vsSay"), pipe = [...$$("#vsPipe li")], result = $("#vsResult");
@@ -387,16 +387,16 @@
     btns.forEach((b, k) => { b.classList.toggle("on", k === i); b.disabled = true; });
     pipe.forEach(li => li.classList.remove("on", "done"));
     if (!p.pick) result.innerHTML = "";
-    // 1. ouvindo: você fala
+    // 1. listening: you speak
     vPhase = "listen"; youU.classList.add("talk"); pipe[0].classList.add("on");
     sayBox.innerHTML = '“<span id="vsTxt"></span>”<span class="caret2"></span>';
     const txt = $("#vsTxt");
     for (const ch of p.say) { txt.textContent += ch; await wait(48); }
     youU.classList.remove("talk"); pipe[0].classList.replace("on", "done");
-    // 2. entendendo
+    // 2. understanding
     pipe[1].classList.add("on"); await wait(650); pipe[1].classList.replace("on", "done");
     sayBox.querySelector(".caret2")?.remove();
-    // 3. fazendo
+    // 3. doing
     pipe[2].classList.add("on"); await wait(350);
     if (p.pick !== undefined && result.querySelector("ol")) {
       result.querySelectorAll("ol li").forEach((li, k) => li.classList.toggle("pick", k === p.pick));
@@ -404,7 +404,7 @@
     }
     result.innerHTML = `<div class="res">${p.act}${p.list ? `<ol>${T("vs.results").map(r => `<li>${r}</li>`).join("")}</ol>` : ""}</div>`;
     pipe[2].classList.replace("on", "done");
-    // 4. respondendo falando (a música abaixa)
+    // 4. answering out loud (the music gets quieter)
     vPhase = "speak"; pipe[3].classList.add("on"); botU.classList.add("talk");
     await wait(Math.max(1200, p.act.replace(/<[^>]+>/g, "").length * 45));
     botU.classList.remove("talk"); pipe[3].classList.replace("on", "done");
@@ -416,7 +416,7 @@
   let autoI = 0;
   setInterval(() => { if (vAuto && seen.has(vcFrame) && !vBusy && !document.hidden) runPhrase(autoI++ % PHRASES.length); }, 5200);
 
-  // mixer: música (abaixa quando o bot fala) e voz do bot
+  // mixer: music (gets quieter when the bot speaks) and the bot voice
   const mxMusic = watch($("#mxMusic")), mxBot = watch($("#mxBot"));
   let duck = 1;
   const botLv = new Array(36).fill(0);
@@ -441,7 +441,7 @@
   }
 
   // =====================================================================
-  // DETALHES NOVOS: compartilhar e se cuida sozinho
+  // NEW DETAILS: sharing and takes care of itself
   // =====================================================================
   const shareBtn = $("#shareBtn"), shareCode = $("#shareCode");
   shareBtn.addEventListener("click", async () => {
@@ -462,7 +462,7 @@
   }, 1100);
 
   // =====================================================================
-  // DETALHES: letra, filtros, playlists salvas e músicas do PC
+  // DETAILS: lyrics, filters, saved playlists and songs from the PC
   // =====================================================================
   let lyPage = 0;
   function renderLyrics() {
@@ -486,7 +486,7 @@
   }
   $$("#fxBtns button").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; renderFilter(); }));
 
-  // listas de escolher (playlists salvas e músicas da pasta): clicar mostra a resposta do bot
+  // pick lists (saved playlists and songs from the folder): clicking shows the bot's reply
   const LOCAL = [["Trilha da Madrugada", "3:12"], ["Ensaio na Garagem", "4:40"], ["Vinil do Vovô", "2:58"]];
   function picker(list, ok, icon, rows, answer) {
     let sel = 0;
@@ -502,7 +502,7 @@
   const renderDetails = () => { renderLyrics(); renderFilter(); renderPl(); renderLocal(); };
 
   // =====================================================================
-  // troca de idioma: refaz o que foi escrito pelo JS, sem recarregar (a música segue tocando)
+  // language change: redoes what the JS wrote, without reloading (the music keeps playing)
   // =====================================================================
   function relang() {
     $("#lwLangSel").textContent = I.NAMES[I.lang] + " ⌄";
@@ -521,7 +521,7 @@
   relang();
 
   // =====================================================================
-  // quadro a quadro (só o que está na tela)
+  // frame by frame (only what is on screen)
   // =====================================================================
   function frame(now) {
     const t = now / 1000, beat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--beat")) || 0;

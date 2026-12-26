@@ -1,14 +1,14 @@
-// Techno: som da página.
-// Se existir assets/Midnight_Overpass.mp3, toca a música (em loop). Se não, gera uma batida techno no navegador (Web Audio).
-// Em qualquer caso, expõe o espectro e a "batida" para as animações dançarem junto.
+// Techno: the page's sound.
+// If assets/Midnight_Overpass.mp3 exists, plays the song (looped). If not, generates a techno beat in the browser (Web Audio).
+// Either way, exposes the spectrum and the "beat" so that the animations dance along.
 window.TechnoAudio = (() => {
   const BPM = 124;
   const MUSIC_FILE = "assets/Midnight_Overpass.mp3";
   let ctx = null, master, out, analyser, freq, timer = null, playing = false;
   let step = 0, nextTime = 0, noiseBuf = null, delay;
-  let musicEl = null, musicOk = null; // null = ainda não testado
-  let mode = "synth";                  // "synth" (batida gerada) ou "file" (assets/musica.mp3)
-  let kicks = [];                      // horários dos bumbos agendados (batida gerada)
+  let musicEl = null, musicOk = null; // null = not tested yet
+  let mode = "synth";                  // "synth" (generated beat) or "file" (assets/Midnight_Overpass.mp3)
+  let kicks = [];                      // times of the scheduled kicks (generated beat)
   let beatAn, beatBuf, binMax, avgLo = 0, prevLo = 0, lastOnset = -1;
   const listeners = new Set();
 
@@ -19,22 +19,22 @@ window.TechnoAudio = (() => {
     analyser.smoothingTimeConstant = 0.55;
     freq = new Uint8Array(analyser.frequencyBinCount);
     binMax = new Float32Array(analyser.frequencyBinCount).fill(60);
-    beatAn = ctx.createAnalyser();          // sem suavização: para pegar o ataque do bumbo
+    beatAn = ctx.createAnalyser();          // no smoothing: to catch the attack of the kick
     beatAn.fftSize = 512; beatAn.smoothingTimeConstant = 0.1;
     beatBuf = new Uint8Array(beatAn.frequencyBinCount);
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.ratio.value = 4;
-    // master: onde entra todo o som (sempre no volume cheio). As animações leem daqui, então não dependem
-    // do volume nem do fade. out: volume e fade do que sai nas caixas de som.
+    // master: where all the sound goes in (always at full volume). The animations read from here, so they do not depend
+    // on the volume or the fade. out: volume and fade of what comes out of the speakers.
     master = ctx.createGain();
     out = ctx.createGain();
     out.gain.value = 0.0;
     master.connect(out); out.connect(comp); comp.connect(ctx.destination);
     master.connect(analyser); master.connect(beatAn);
-    // o Chrome só processa o analisador se ele chegar até a saída: liga por um caminho mudo
+    // Chrome only processes the analyser if it reaches the output: connects it through a silent path
     const mute = ctx.createGain(); mute.gain.value = 0;
     analyser.connect(mute); beatAn.connect(mute); mute.connect(ctx.destination);
-    // eco leve para os arpejos
+    // light echo for the arpeggios
     delay = ctx.createDelay(); delay.delayTime.value = 60 / BPM * 0.75;
     const fb = ctx.createGain(); fb.gain.value = 0.32;
     const dl = ctx.createGain(); dl.gain.value = 0.35;
@@ -44,12 +44,12 @@ window.TechnoAudio = (() => {
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
   }
 
-  // ---------- arquivo de música (opcional) ----------
-  let musicPromise = null; // um carregamento só, mesmo que a pré-carga e o play peçam ao mesmo tempo
+  // ---------- music file (optional) ----------
+  let musicPromise = null; // a single load, even if the preload and play ask at the same time
   function tryMusic() {
     if (musicPromise) return musicPromise;
     musicPromise = new Promise(resolve => {
-      if (location.protocol === "file:") { musicOk = false; return resolve(false); } // sem servidor, o analisador não lê o arquivo
+      if (location.protocol === "file:") { musicOk = false; return resolve(false); } // without a server, the analyser cannot read the file
       const el = new Audio();
       el.loop = true; el.preload = "auto"; el.crossOrigin = "anonymous";
       el.addEventListener("canplay", () => { musicEl = el; musicOk = true; resolve(true); }, { once: true });
@@ -59,8 +59,8 @@ window.TechnoAudio = (() => {
     return musicPromise;
   }
 
-  // ponto aleatório da música (longe do fim). Se o navegador ainda não pode pular até lá
-  // (arquivo não baixado), pula assim que puder, ainda durante o fade-in.
+  // random point of the song (far from the end). If the browser cannot jump there yet
+  // (file not downloaded), jumps as soon as it can, still during the fade-in.
   function seekRandom(el) {
     if (!isFinite(el.duration) || el.duration <= 40) return;
     const target = Math.random() * (el.duration - 30);
@@ -70,7 +70,7 @@ window.TechnoAudio = (() => {
     el.addEventListener("progress", retry); el.addEventListener("canplaythrough", retry);
   }
 
-  // ---------- instrumentos ----------
+  // ---------- instruments ----------
   function kick(t) {
     kicks.push(t); if (kicks.length > 16) kicks.shift();
     const o = ctx.createOscillator(), g = ctx.createGain();
@@ -103,15 +103,15 @@ window.TechnoAudio = (() => {
   }
 
   const hz = n => 440 * Math.pow(2, (n - 69) / 12);
-  const ROOTS = [45, 45, 41, 43];               // Lá, Lá, Fá, Sol (MIDI)
-  const ARP = [0, 7, 12, 15, 12, 7, 3, 7];      // menor, subindo e descendo
+  const ROOTS = [45, 45, 41, 43];               // A, A, F, G (MIDI)
+  const ARP = [0, 7, 12, 15, 12, 7, 3, 7];      // minor, going up and down
 
   function schedule(t, s) {
     const bar = Math.floor(s / 16) % 4, pos = s % 16, root = ROOTS[bar];
     if (pos % 4 === 0) kick(t);
-    if (pos % 4 === 2) noise(t, "highpass", 7500, 0.7, 0.22, 0.09);   // chimbal aberto no contratempo
+    if (pos % 4 === 2) noise(t, "highpass", 7500, 0.7, 0.22, 0.09);   // open hi-hat on the offbeat
     else if (pos % 2 === 1) noise(t, "highpass", 9000, 0.7, 0.07, 0.03);
-    if (pos === 4 || pos === 12) noise(t, "bandpass", 1600, 0.9, 0.45, 0.16); // palma
+    if (pos === 4 || pos === 12) noise(t, "bandpass", 1600, 0.9, 0.45, 0.16); // clap
     if (pos % 4 !== 0) bass(t, hz(root - 12 + (pos % 4 === 3 ? 12 : 0)));
     if (pos % 2 === 0) arp(t, hz(root + 24 + ARP[(pos / 2) % 8]));
   }
@@ -124,12 +124,12 @@ window.TechnoAudio = (() => {
     }
   }
 
-  // ---------- controle ----------
-  let started = false;      // já tocou alguma vez nesta visita
-  let userStopped = false;  // a pessoa parou: não volta sozinho
-  const FADE_FIRST = 5;     // segundos do fade-in de entrada
-  const FADE_AGAIN = 0.8;   // fade ao dar play de novo
-  const VOLUME = 0.385;     // 30% mais baixo que os 0,55 de antes
+  // ---------- control ----------
+  let started = false;      // has already played during this visit
+  let userStopped = false;  // the person stopped it: does not come back by itself
+  const FADE_FIRST = 5;     // seconds of the opening fade-in
+  const FADE_AGAIN = 0.8;   // fade when playing again
+  const VOLUME = 0.385;     // 30% quieter than the previous 0.55
 
   async function start() {
     if (!ctx) setup();
@@ -143,12 +143,12 @@ window.TechnoAudio = (() => {
     if (await tryMusic()) {
       mode = "file";
       if (!musicEl._wired) { ctx.createMediaElementSource(musicEl).connect(master); musicEl._wired = true; }
-      // na entrada, começa num ponto aleatório (longe do fim, para não acabar logo); depois, continua de onde parou
+      // on entry, starts at a random point (far from the end, so that it does not finish soon); afterwards, goes on from where it stopped
       if (first) seekRandom(musicEl);
-      musicEl.play().catch(() => { stop(false); started = false; arm(); }); // bloqueado: espera um clique
+      musicEl.play().catch(() => { stop(false); started = false; arm(); }); // blocked: waits for a click
     } else {
       mode = "synth"; kicks = [];
-      step = first ? Math.floor(Math.random() * 4) * 16 : step; // compasso aleatório
+      step = first ? Math.floor(Math.random() * 4) * 16 : step; // random bar
       nextTime = ctx.currentTime + 0.05;
       timer = setInterval(tick, 25); tick();
     }
@@ -166,14 +166,14 @@ window.TechnoAudio = (() => {
   }
   const toggle = () => { disarm(); return playing ? stop() : start(); };
 
-  // ---------- tocar ao entrar no site ----------
-  // Os navegadores só liberam som depois de um clique, toque ou tecla. Tentamos tocar já;
-  // se estiver bloqueado, a música entra no primeiro clique em qualquer lugar da página.
+  // ---------- play when entering the site ----------
+  // Browsers only allow sound after a click, tap or key press. We try to play right away;
+  // if it is blocked, the music comes in on the first click anywhere on the page.
   const GESTURES = ["pointerdown", "keydown", "touchend"];
   let armed = false;
   function onGesture(e) {
     disarm();
-    if (e.target.closest && e.target.closest(".js-sound")) return; // o próprio botão de som cuida disso
+    if (e.target.closest && e.target.closest(".js-sound")) return; // the sound button itself takes care of it
     if (!playing && !userStopped) start();
   }
   function disarm() {
@@ -183,7 +183,7 @@ window.TechnoAudio = (() => {
     window.dispatchEvent(new CustomEvent("techno:waiting", { detail: false }));
   }
   async function autoStart() {
-    tryMusic(); // já vai baixando a música
+    tryMusic(); // starts downloading the song already
     if (!ctx) setup();
     try { await Promise.race([ctx.resume(), new Promise(r => setTimeout(r, 400))]); } catch (_) {}
     if (ctx.state === "running") return start();
@@ -198,9 +198,9 @@ window.TechnoAudio = (() => {
 
   function emit() { listeners.forEach(fn => fn(playing)); }
 
-  // ---------- leitura para as animações ----------
+  // ---------- reading for the animations ----------
   const t0 = performance.now();
-  // valores de 0 a 1; sem som, um movimento simulado no mesmo andamento
+  // values from 0 to 1; without sound, a simulated movement at the same tempo
   function spectrum(n) {
     const out = new Array(n);
     if (playing && analyser) {
@@ -208,7 +208,7 @@ window.TechnoAudio = (() => {
       const usable = Math.floor(freq.length * 0.8), b = beat();
       for (let i = 0; i < n; i++) {
         const idx = Math.floor(Math.pow(i / n, 1.6) * usable);
-        // cada faixa se compara ao próprio máximo recente: agudos e graves se mexem igual
+        // each band is compared to its own recent maximum: highs and lows move equally
         binMax[idx] = Math.max(freq[idx], binMax[idx] * 0.995, 40);
         const v = freq[idx] / binMax[idx];
         out[i] = Math.min(1, Math.pow(v, 1.8) * 0.85 + b * 0.25 * (1 - i / n));
@@ -232,16 +232,16 @@ window.TechnoAudio = (() => {
   function beat() {
     if (!playing || !ctx) return idleBeat();
     const now = ctx.currentTime;
-    if (now === memoT) return memoV;      // uma leitura por instante (a página pede várias vezes por quadro)
+    if (now === memoT) return memoV;      // one reading per instant (the page asks several times per frame)
     memoT = now; return (memoV = readBeat(now));
   }
   function readBeat(now) {
-    if (mode === "synth") { // sabemos exatamente quando cada bumbo toca
+    if (mode === "synth") { // we know exactly when each kick plays
       let last = -1;
       for (const k of kicks) if (k <= now) last = k;
       return last < 0 ? 0 : env(now - last);
     }
-    // música: ataque no grave acima da média recente = batida
+    // song: a bass attack above the recent average = beat
     beatAn.getByteFrequencyData(beatBuf);
     let lo = 0; for (let i = 1; i <= 6; i++) lo += beatBuf[i]; lo /= 6 * 255;
     avgLo = avgLo * 0.96 + lo * 0.04;
