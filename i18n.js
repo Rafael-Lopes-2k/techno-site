@@ -373,6 +373,7 @@ window.I18N = (() => {
     "ov.prev": ["Imagem anterior", "Previous image", "Imagen anterior", "上一张"],
     "ov.next": ["Próxima imagem", "Next image", "Imagen siguiente", "下一张"],
     "ov.pool": ["Sinuca", "Pool", "Billar", "台球"],
+    "ov.c0": ["F7: digite e escolha a música sem sair do jogo", "F7: type and pick a song without leaving the game", "F7: escribe y elige la canción sin salir del juego", "按 F7：输入并选歌，无需离开游戏"],
     "ov.c1": ["No canto de cima, sem atrapalhar", "In the top corner, out of the way", "En la esquina superior, sin molestar", "放在上方角落，不碍事"],
     "ov.c2": ["No canto de baixo, sem cobrir a jogada", "In the bottom corner, clear of the action", "En la esquina inferior, sin tapar la jugada", "放在下方角落，不挡操作"],
     "ov.c3": ["No centro, em cima", "Centered at the top", "En el centro, arriba", "放在顶部中央"],
