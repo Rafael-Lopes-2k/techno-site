@@ -18,6 +18,7 @@ window.I18N = (() => {
 
     // ---------- navigation ----------
     "nav.acao": ["Em ação", "In action", "En acción", "实际效果"],
+    "nav.overlay": ["No jogo", "In game", "En el juego", "游戏内"],
     "nav.cmds": ["Comandos", "Commands", "Comandos", "命令"],
     "nav.start": ["Começar", "Get started", "Empezar", "开始使用"],
     "nav.faq": ["Dúvidas", "FAQ", "Dudas", "常见问题"],
@@ -360,6 +361,24 @@ window.I18N = (() => {
     "faq.a3": ["O instalador não tem assinatura digital paga. Clique em <b>Mais informações → Executar assim mesmo</b>. O código está todo no GitHub.", "The installer doesn’t have a paid digital signature. Click <b>More info → Run anyway</b>. All the code is on GitHub.", "El instalador no tiene firma digital de pago. Haz clic en <b>Más información → Ejecutar de todas formas</b>. Todo el código está en GitHub.", "安装程序没有付费的数字签名。点击<b>更多信息 → 仍要运行</b>即可。全部代码都在 GitHub 上。"],
     "faq.q4": ["Funciona no Mac ou no Linux?", "Does it work on Mac or Linux?", "¿Funciona en Mac o Linux?", "支持 Mac 或 Linux 吗？"],
     "faq.a4": ["Por enquanto, só no Windows.", "For now, Windows only.", "Por ahora, solo en Windows.", "目前仅支持 Windows。"],
+
+    // overlay in the game
+    "ov.kicker": ["Overlay no jogo", "In-game overlay", "Overlay en el juego", "游戏内悬浮窗"],
+    "ov.h2": ['A música <span class="grad">dentro do jogo</span>', 'Your music, <span class="grad">inside the game</span>', 'La música <span class="grad">dentro del juego</span>', '音乐就在<span class="grad">游戏里</span>'],
+    "ov.sub": ["Capa, ondas e progresso no canto que você escolher. Para pedir outra, aperte <b>F7</b> e digite, sem Alt+Tab.", "Cover, waves and progress in the corner you choose. To request another song, press <b>F7</b> and type, no Alt+Tab.", "Portada, ondas y progreso en la esquina que elijas. Para pedir otra, pulsa <b>F7</b> y escribe, sin Alt+Tab.", "封面、声波和进度显示在你选择的角落。想点别的歌，按 <b>F7</b> 输入即可，无需 Alt+Tab。"],
+    "ov.note": ["Só para o dono do Launcher: o overlay e o F7 funcionam apenas no PC em que o bot roda.",
+      "Only for the Launcher’s owner: the overlay and F7 work only on the PC that runs the bot.",
+      "Solo para el dueño del Launcher: el overlay y F7 funcionan únicamente en el PC donde se ejecuta el bot.",
+      "仅限 Launcher 的主人：悬浮窗和 F7 只在运行机器人的电脑上可用。"],
+    "ov.prev": ["Imagem anterior", "Previous image", "Imagen anterior", "上一张"],
+    "ov.next": ["Próxima imagem", "Next image", "Imagen siguiente", "下一张"],
+    "ov.pool": ["Sinuca", "Pool", "Billar", "台球"],
+    "ov.c1": ["No canto de cima, sem atrapalhar", "In the top corner, out of the way", "En la esquina superior, sin molestar", "放在上方角落，不碍事"],
+    "ov.c2": ["No canto de baixo, sem cobrir a jogada", "In the bottom corner, clear of the action", "En la esquina inferior, sin tapar la jugada", "放在下方角落，不挡操作"],
+    "ov.c3": ["No centro, em cima", "Centered at the top", "En el centro, arriba", "放在顶部中央"],
+    "ov.c4": ["Num tamanho menor: você escolhe", "In a smaller size: you choose", "En un tamaño menor: tú eliges", "更小的尺寸，由你决定"],
+    "ov.c5": ["As ondas acompanham a música", "The waves follow the music", "Las ondas siguen la música", "声波随音乐起伏"],
+    "ov.c6": ["No canto direito, com a capa da música", "In the right corner, with the song’s cover", "En la esquina derecha, con la portada de la canción", "放在右上角，显示歌曲封面"],
 
     // ending and footer
     "final.h2": ["Bora colocar música<br>no servidor?", "Ready to bring music<br>to your server?", "¿Ponemos música<br>en el servidor?", "给服务器<br>来点音乐吧？"],

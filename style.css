@@ -815,3 +815,32 @@ input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; bo
 
 /* click notice: on a narrow screen, wraps instead of overflowing (longer texts in other languages) */
 @media (max-width: 520px) { .listen-pill { white-space: normal; text-align: left; font-size: .85rem; padding: 10px 16px; } }
+
+/* =====================================================================
+   OVERLAY: screenshots of games, one at a time
+   ===================================================================== */
+.ov-sub { color: var(--label); margin-top: 16px; font-size: 1.05rem; }
+.ov-note { display: inline-block; margin-top: 18px; padding: 8px 16px; border-radius: 12px; font-size: .9rem; color: var(--label); background: rgba(124, 108, 255, .12); border: 1px solid rgba(124, 108, 255, .35); }
+.ov-show { position: relative; max-width: 1040px; margin: 0 auto; touch-action: pan-y; }
+.ov-stage { display: grid; overflow: hidden; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); box-shadow: 0 30px 80px -40px rgba(124, 92, 255, .7); }
+.ov-slide { grid-area: 1 / 1; position: relative; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
+.ov-slide.on { opacity: 1; visibility: visible; }
+.ov-slide img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.ov-slide figcaption { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 14px 20px; color: var(--muted); font-size: .95rem; border-top: 1px solid var(--line); }
+.ov-slide b { color: var(--text); }
+.ov-arrow {
+  position: absolute; top: calc(50% - 40px); z-index: 2; width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  display: grid; place-items: center; background: rgba(11, 13, 22, .72); border: 1px solid rgba(255, 255, 255, .18); transition: background .18s, border-color .18s;
+}
+.ov-arrow:hover { background: var(--accent); border-color: transparent; }
+.ov-prev { left: 14px; } .ov-next { right: 14px; }
+.ov-dots { display: flex; justify-content: center; gap: 4px; margin-top: 14px; }
+.ov-dot { width: 26px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.ov-dot::before { content: ""; width: 9px; height: 9px; border-radius: 9px; background: #3A4158; transition: width .25s, background .25s; }
+.ov-dot:hover::before { background: var(--muted); }
+.ov-dot.on::before { width: 24px; background: var(--neon); }
+@media (max-width: 620px) {
+  .ov-arrow { width: 38px; height: 38px; top: calc(50% - 62px); }
+  .ov-prev { left: 8px; } .ov-next { right: 8px; }
+  .ov-slide figcaption { padding: 12px 14px; font-size: .88rem; min-height: 74px; align-content: center; }
+}
